@@ -178,12 +178,12 @@ class _ApptextfieldState extends State<Apptextfield> {
               });
             }
           ),
-          SizedBox(height: 1-,)
+          SizedBox(height: 1),
 
           Container(
             decoration: BoxDecoration(
               color: Colors.lightBlue,
-              borderRadius: Bordx erRadius.circular(5),
+              borderRadius: BorderRadius.circular(5),
             ),
             child: ElevatedButton(
               onPressed: onSavedPressed, 

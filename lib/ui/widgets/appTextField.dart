@@ -154,11 +154,6 @@ class _ApptextfieldState extends State<Apptextfield> {
             )
           ),
         )
-
-
-
-
-
       ],
     );
   }

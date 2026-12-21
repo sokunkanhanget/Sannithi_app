@@ -10,7 +10,6 @@ class TestProduct extends Product {
     : super(
         id: id,
         name: name,
-        barcode: 'BC-$id',
         category: Category('Test'),
         price: price,
         stockQuantity: stock,

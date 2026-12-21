@@ -15,7 +15,7 @@ class CategoryService {
       throw InventoryException('Category name already exists');
     }
 
-    Category category = Category(id, name.trim());
+    Category category = Category(name.trim(), id: id);
     _categories.add(category);
     return category;
   }

@@ -1,4 +1,5 @@
 import '../model/product.dart';
+import '../model/category.dart';
 import '../exception/inventory_exception.dart';
 
 class ProductService {
@@ -14,8 +15,8 @@ class ProductService {
   }
 
   void addProduct(Product product) {
-    if (product.name.trim().isEmpty || product.barcode.trim().isEmpty) {
-      throw InventoryException('Product name and barcode are required');
+    if (product.name.trim().isEmpty) {
+      throw InventoryException('Product name is required');
     }
     if (product.price <= 0) {
       throw InventoryException('Price must be greater than 0');
@@ -26,18 +27,13 @@ class ProductService {
     if (findById(product.id) != null) {
       throw InventoryException('Product id already exists');
     }
-    if (barcodeExists(product.barcode)) {
-      throw InventoryException('Product barcode already exists');
-    }
-
     products.add(product);
   }
 
   void editProduct(
     String id, {
     String? name,
-    String? barcode,
-    String? category,
+    Category? category,
     double? price,
   }) {
     Product? product = findById(id);
@@ -46,25 +42,19 @@ class ProductService {
     }
 
     String newName = name ?? product.name;
-    String newBarcode = barcode ?? product.barcode;
     double newPrice = price ?? product.price;
 
-    if (newName.trim().isEmpty || newBarcode.trim().isEmpty) {
-      throw InventoryException('Product name and barcode are required');
+    if (newName.trim().isEmpty) {
+      throw InventoryException('Product name is required');
     }
     if (newPrice <= 0) {
       throw InventoryException('Price must be greater than 0');
     }
-    if (newBarcode != product.barcode && barcodeExists(newBarcode)) {
-      throw InventoryException('Product barcode already exists');
-    }
-
     product.name = newName.trim();
-    product.barcode = newBarcode.trim();
     product.price = newPrice;
 
     if (category != null) {
-      product.category = category.trim();
+      product.category = category;
     }
   }
 
@@ -97,8 +87,9 @@ class ProductService {
     }
     if (quantity > product.stockQuantity) {
       throw InventoryException(
-          'Not enough stock for ${product.name} '
-          '(available: ${product.stockQuantity})');
+        'Not enough stock for ${product.name} '
+        '(available: ${product.stockQuantity})',
+      );
     }
     product.stockQuantity = product.stockQuantity - quantity;
   }
@@ -111,14 +102,5 @@ class ProductService {
       }
     }
     return result;
-  }
-
-  bool barcodeExists(String barcode) {
-    for (int i = 0; i < products.length; i++) {
-      if (products[i].barcode == barcode.trim()) {
-        return true;
-      }
-    }
-    return false;
   }
 }

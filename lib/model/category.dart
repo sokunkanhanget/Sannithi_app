@@ -6,5 +6,5 @@ class Category {
   final String id;
   String name;
 
-  Category(this.name) : id = uuid.v4();
+  Category(this.name, {String? id}) : id = id ?? uuid.v4();
 }

@@ -11,48 +11,18 @@ void seedDemoProducts() {
     return;
   }
   productService.addProduct(
-    Product(
-      id: 'P001',
-      name: 'Rice',
-      barcode: '1001',
-      price: 1.5,
-      stockQuantity: 45,
-    ),
+    Product(id: 'P001', name: 'Rice', price: 1.5, stockQuantity: 45),
   );
   productService.addProduct(
-    Product(
-      id: 'P002',
-      name: 'Milk',
-      barcode: '1002',
-      price: 1.2,
-      stockQuantity: 20,
-    ),
+    Product(id: 'P002', name: 'Milk', price: 1.2, stockQuantity: 20),
   );
   productService.addProduct(
-    Product(
-      id: 'P003',
-      name: 'Bread',
-      barcode: '1003',
-      price: 1.0,
-      stockQuantity: 30,
-    ),
+    Product(id: 'P003', name: 'Bread', price: 1.0, stockQuantity: 30),
   );
   productService.addProduct(
-    Product(
-      id: 'P004',
-      name: 'Apple',
-      barcode: '1004',
-      price: 0.7,
-      stockQuantity: 25,
-    ),
+    Product(id: 'P004', name: 'Apple', price: 0.7, stockQuantity: 25),
   );
   productService.addProduct(
-    Product(
-      id: 'P005',
-      name: 'Water',
-      barcode: '1005',
-      price: 0.5,
-      stockQuantity: 100,
-    ),
+    Product(id: 'P005', name: 'Water', price: 0.5, stockQuantity: 100),
   );
 }

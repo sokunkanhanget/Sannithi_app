@@ -1,18 +1,24 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sannithi_app/model/product.dart';
+import 'package:sannithi_app/model/category.dart';
 import 'package:sannithi_app/exception/inventory_exception.dart';
 import 'package:sannithi_app/service/product_service.dart';
 
 void main() {
   ProductService service = ProductService();
 
-  Product makeProduct(String id, String barcode,
-      {String name = 'Item', double price = 2, int stock = 20}) {
+  Product makeProduct(
+    String id,
+    String barcode, {
+    String name = 'Item',
+    double price = 2,
+    int stock = 20,
+  }) {
     return Product(
       id: id,
       name: name,
       barcode: barcode,
-      category: 'Test',
+      category: Category('Test'),
       price: price,
       stockQuantity: stock,
     );

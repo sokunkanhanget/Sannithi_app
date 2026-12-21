@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 
-class EditproductScreen extends StatefulWidget {
+class EditproductScreen extends StatelessWidget {
+  const EditproductScreen({super.key});
 
-  @override
-  State<EditproductScreen> createState() => _EditproductScreenState();
-}
-
-class _EditproductScreenState extends State<EditproductScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
         child: Column(
-          
+
+
         ),
       ),
     );

@@ -24,11 +24,8 @@ class AddproductScreen extends StatelessWidget {
           children: [
             Apptextfield(),
           ],
-
-        ),
-        
+        ),    
       ),      
-    
     );
 
   }

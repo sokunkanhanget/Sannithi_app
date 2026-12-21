@@ -1,19 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sannithi_app/model/product.dart';
+import 'package:sannithi_app/model/category.dart';
 import 'package:sannithi_app/exception/inventory_exception.dart';
 import 'package:sannithi_app/service/product_service.dart';
 import 'package:sannithi_app/service/sale_service.dart';
 
 class TestProduct extends Product {
   TestProduct(String id, String name, double price, int stock)
-      : super(
-          id: id,
-          name: name,
-          barcode: 'BC-$id',
-          category: 'Test',
-          price: price,
-          stockQuantity: stock,
-        );
+    : super(
+        id: id,
+        name: name,
+        barcode: 'BC-$id',
+        category: Category('Test'),
+        price: price,
+        stockQuantity: stock,
+      );
 }
 
 void main() {
@@ -112,7 +113,7 @@ void main() {
     expect(stockOf('P001'), 0);
   });
 
-  test('adding the same product twice cannot be more than total stock',() {
+  test('adding the same product twice cannot be more than total stock', () {
     service.addToCart('P001', 6);
     expect(() {
       service.addToCart('P001', 5);

@@ -66,7 +66,7 @@ class Productcard extends StatelessWidget {
             Row(
               children: [
                 IconButton(
-                  onPressed: onEditPressed(context),
+                  onPressed: () => onEditPressed(context),
                   icon: Icon(Icons.edit),
                 ),
                 SizedBox(width: 5),

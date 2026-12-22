@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sannithi_app/model/product.dart';
+import 'package:sannithi_app/ui/screens/addProduct_screen.dart';
+import 'package:sannithi_app/ui/screens/productDetails_screen.dart';
 import 'package:sannithi_app/ui/widgets/productCard.dart';
 
 class ProductsScreen extends StatelessWidget {
@@ -11,38 +13,38 @@ class ProductsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Products,',
-          style: TextStyle(
-            fontSize: 28,
-            color: Colors.white,
-            fontWeight: FontWeight.w500,
+        title: const Text('Products'),
+        actions: [
+          IconButton(
+            tooltip: 'Add product',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const AddproductScreen()),
+              );
+            },
+            icon: const Icon(Icons.add),
           ),
-        ),
+        ],
       ),
 
-      body: Center(
-        child: Column(
-          children: [
-            ListView.builder(
-              itemCount: product.length,
-              itemBuilder: (context, index) {
-                return Productcard(
-                  product: product[index], 
-                  onTap: () => {
-                    
-                  },
-                );
-              },
-            ),
-
-
-          ],
-        ),
+      body: ListView.builder(
+        itemCount: product.length,
+        itemBuilder: (context, index) {
+          return Productcard(
+            product: product[index],
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      ProductdetailsScreen(product: product[index]),
+                ),
+              );
+            },
+          );
+        },
       ),
     );
-    
   }
-
-
 }

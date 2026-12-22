@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sannithi_app/ui/screens/addProduct_screen.dart';
+import 'package:sannithi_app/ui/screens/record_sale_screen.dart';
 
 class AppButtonNavigation extends StatelessWidget {
   const AppButtonNavigation({
@@ -11,12 +11,10 @@ class AppButtonNavigation extends StatelessWidget {
   final int currentIndex;
   final Function(int) onTap;
 
-  void addButtonPressed(BuildContext context) {
+  void recordSalePressed(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const AddproductScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const RecordSaleScreen()),
     );
   }
 
@@ -24,34 +22,23 @@ class AppButtonNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     return BottomNavigationBar(
       currentIndex: currentIndex,
+      type: BottomNavigationBarType.fixed,
       onTap: (index) {
         if (index == 2) {
-          addButtonPressed(context);
+          recordSalePressed(context);
         } else {
           onTap(index);
         }
       },
-      items: [
-        BottomNavigationBarItem(
-          icon: Icon(Icons.home),
-          label: "Home",
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.inventory),
-          label: "Products",
-        ),
+      items: const [
+        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+        BottomNavigationBarItem(icon: Icon(Icons.inventory), label: 'Products'),
         BottomNavigationBarItem(
           icon: Icon(Icons.add_circle),
-          label: "Add",
+          label: 'Record Sale',
         ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.history),
-          label: "History",
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.settings),
-          label: "Setting",
-        ),
+        BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
+        BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Settings'),
       ],
     );
   }

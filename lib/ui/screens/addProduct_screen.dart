@@ -3,12 +3,25 @@ import 'package:sannithi_app/model/category.dart';
 import 'package:sannithi_app/model/product.dart';
 import 'package:sannithi_app/ui/widgets/appTextField.dart';
 import 'package:sannithi_app/ui/widgets/app_back_button.dart';
+import 'package:uuid/uuid.dart';
+
 
 class AddproductScreen extends StatelessWidget {
   const AddproductScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+
+    final uuid = Uuid();
+
+    final product = Product(
+        id: uuid.v4(),
+        name: '',
+        category: Category('Others'),
+        price: 0,
+        stockQuantity: 0,
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -24,6 +37,10 @@ class AddproductScreen extends StatelessWidget {
       body: Center(
         child: Column(
           children: [
+            Apptextfield(
+              product: product,
+              category: Category('others'),
+            ),
            
           ],
         ),

@@ -21,7 +21,7 @@ class Deletecard extends StatelessWidget {
         SizedBox(width: 10,),
         TextButton(
           onPressed: () => {
-            Navigator.pop(context,true)
+            Navigator.pop(context, true)
           }, 
           child: Text('Delete')
         ),            

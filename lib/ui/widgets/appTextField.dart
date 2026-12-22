@@ -8,12 +8,12 @@ class Apptextfield extends StatefulWidget{
 
   const Apptextfield({
     super.key,
-    required this.category,
+    this.category,
     required this.product
   });
 
   final Product product;
-  final Category category;
+  final Category? category;
 
   @override
   State<Apptextfield> createState() => _ApptextfieldState();

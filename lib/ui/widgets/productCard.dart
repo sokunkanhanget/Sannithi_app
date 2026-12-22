@@ -1,20 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:sannithi_app/model/product.dart';
+import 'package:sannithi_app/ui/screens/editProduct_screen.dart';
 
 class Productcard extends StatelessWidget {
 
   final Product product;
   final VoidCallback onTap;
-  final VoidCallback? onEdit;
   final VoidCallback? onDelete;
 
   const Productcard({
     super.key,
     required this.product,
     required this.onTap,
-    this.onEdit,
     this.onDelete,
   });
+
+  void onEditPressed(BuildContext context ) {
+    Navigator.push(
+      context, 
+      MaterialPageRoute(builder: (context) => EditproductScreen(product: product,))
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +66,7 @@ class Productcard extends StatelessWidget {
             Row(
               children: [
                 IconButton(
-                  onPressed: onEdit,
+                  onPressed: () => onEditPressed(context),
                   icon: Icon(Icons.edit),
                 ),
                 SizedBox(width: 5),

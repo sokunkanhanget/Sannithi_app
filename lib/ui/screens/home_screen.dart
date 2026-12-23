@@ -39,17 +39,18 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Future<void> _openProductDetails(Product product) async {
-    await Navigator.push<void>(
-      context,
-      MaterialPageRoute<void>(
-        builder: (_) => ProductdetailsScreen(product: product),
-      ),
-    );
-    if (mounted) {
-      setState(() {});
-    }
+  void _openProductDetails(Product product) async {
+  await Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => ProductdetailsScreen(product: product),
+    ),
+  );
+  if (mounted) {
+    setState(() {});
   }
+}
+
 
   @override
   Widget build(BuildContext context) {

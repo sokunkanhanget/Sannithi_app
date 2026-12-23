@@ -206,17 +206,3 @@ class _HomeDashboard extends StatelessWidget {
   }
 }
 
-class _SettingsScreen extends StatelessWidget {
-  const _SettingsScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: const Text('Settings'),
-      ),
-      body: const Center(child: Text('Settings are not implemented yet.')),
-    );
-  }
-}

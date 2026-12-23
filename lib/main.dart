@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sannithi_app/app_service.dart';
 import 'package:sannithi_app/ui/screens/welcome_screen.dart';
-
+import 'package:sannithi_app/ui/app_theme.dart';
 void main() {
   if (productService.products.isEmpty) {
     seedDemoProducts();
@@ -10,8 +10,9 @@ void main() {
     saleService.checkout();
   }
 
-  runApp(const MaterialApp(
+  runApp(MaterialApp(
     debugShowCheckedModeBanner: false,
-    home: WelcomeScreen(),
+    theme: AppTheme.theme,
+    home: const WelcomeScreen(),
   ));
 }

@@ -7,13 +7,15 @@ class Sale {
 
   Sale(this.id, this.date, this.items);
 
-  double get totalAmount {
-    double total = 0;
+  int get totalAmountCents {
+    int total = 0;
     for (int i = 0; i < items.length; i++) {
-      total = total + items[i].subtotal;
+      total += items[i].subtotalCents;
     }
     return total;
   }
+
+  double get totalAmount => totalAmountCents / 100;
 
   int get totalQuantity {
     int total = 0;

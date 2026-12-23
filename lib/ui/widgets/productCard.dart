@@ -4,7 +4,6 @@ import 'package:sannithi_app/ui/screens/editProduct_screen.dart';
 import 'package:sannithi_app/ui/widgets/deleteCard.dart';
 
 class Productcard extends StatelessWidget {
-
   final Product product;
   final VoidCallback onTap;
   final VoidCallback? onDelete;
@@ -16,10 +15,12 @@ class Productcard extends StatelessWidget {
     this.onDelete,
   });
 
-  void onEditPressed(BuildContext context ) {
+  void onEditPressed(BuildContext context) {
     Navigator.push(
-      context, 
-      MaterialPageRoute(builder: (context) => EditproductScreen(product: product,))
+      context,
+      MaterialPageRoute(
+        builder: (context) => EditproductScreen(product: product),
+      ),
     );
   }
 
@@ -46,7 +47,8 @@ void onDeletePressed(BuildContext context) async {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(product.name,
+                  Text(
+                    product.name,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w600,
@@ -54,8 +56,8 @@ void onDeletePressed(BuildContext context) async {
                     ),
                   ),
                   SizedBox(height: 8),
-
-                  Text("\$${product.price.toStringAsFixed(2)}",
+                  Text(
+                    "\$${product.price.toStringAsFixed(2)}",
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w300,
@@ -63,8 +65,8 @@ void onDeletePressed(BuildContext context) async {
                     ),
                   ),
                   SizedBox(height: 8),
-
-                  Text("In Stock: ${product.stockQuantity}",
+                  Text(
+                    "In Stock: ${product.stockQuantity}",
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w300,
@@ -74,7 +76,6 @@ void onDeletePressed(BuildContext context) async {
                 ],
               ),
             ),
-
             Row(
               children: [
                 IconButton(
@@ -82,7 +83,6 @@ void onDeletePressed(BuildContext context) async {
                   icon: Icon(Icons.edit),
                 ),
                 SizedBox(width: 5),
-
                 IconButton(
                   onPressed: () => onDeletePressed(context),
                   icon: Icon(Icons.delete),

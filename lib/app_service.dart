@@ -4,6 +4,7 @@ import 'service/sale_service.dart';
 
 final ProductService productService = ProductService();
 final SaleService saleService = SaleService(productService);
+int lowStockThreshold = 5;
 
 // sample data
 void seedDemoProducts() {

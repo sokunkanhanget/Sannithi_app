@@ -40,7 +40,8 @@ class SaleService {
 
     if (inCart + quantity > product.stockQuantity) {
       throw InventoryException(
-          'Not enough stock (available: ${product.stockQuantity})');
+        'Not enough stock (available: ${product.stockQuantity})',
+      );
     }
 
     if (existing == null) {
@@ -59,11 +60,20 @@ class SaleService {
   }
 
   double calculateCartTotal() {
-    double total = 0;
+    return calculateCartTotalCents() / 100;
+  }
+
+  int calculateCartTotalCents() {
+    int total = 0;
     for (int i = 0; i < cart.length; i++) {
-      total = total + cart[i].subtotal;
+      total += cart[i].subtotalCents;
     }
     return total;
+  }
+
+  void deleteProduct(String productId) {
+    productService.deleteProduct(productId);
+    cart.removeWhere((item) => item.productId == productId);
   }
 
   Sale checkout() {
@@ -75,7 +85,8 @@ class SaleService {
     for (int i = 0; i < cart.length; i++) {
       if (cart[i].quantity > cart[i].product.stockQuantity) {
         throw InventoryException(
-            'Not enough stock for ${cart[i].product.name}');
+          'Not enough stock for ${cart[i].product.name}',
+        );
       }
     }
 
@@ -92,9 +103,13 @@ class SaleService {
   }
 
   double getTotalRevenue() {
-    double total = 0;
+    return getTotalRevenueCents() / 100;
+  }
+
+  int getTotalRevenueCents() {
+    int total = 0;
     for (int i = 0; i < salesHistory.length; i++) {
-      total = total + salesHistory[i].totalAmount;
+      total += salesHistory[i].totalAmountCents;
     }
     return total;
   }

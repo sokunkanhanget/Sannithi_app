@@ -6,7 +6,6 @@ import 'package:sannithi_app/model/sale.dart';
 import 'package:sannithi_app/model/sale_item.dart';
 import 'package:sannithi_app/ui/screens/cart_screen.dart';
 import 'package:sannithi_app/ui/screens/sale_confirmation_screen.dart';
-import 'package:sannithi_app/ui/widgets/app_back_button.dart';
 import 'package:sannithi_app/ui/widgets/productCardSummary.dart';
 import 'package:sannithi_app/ui/widgets/quantity_selector.dart';
 
@@ -19,15 +18,6 @@ class RecordSaleScreen extends StatefulWidget {
 
 class _RecordSaleScreenState extends State<RecordSaleScreen> {
   final Map<String, int> _quantities = {};
-  String _query = '';
-
-  @override
-  void dispose() {
-    for (final item in saleService.cart.toList()) {
-      saleService.removeFromCart(item.product.id);
-    }
-    super.dispose();
-  }
 
   int _quantityFor(Product product) {
     return _quantities[product.id] ?? (product.stockQuantity > 0 ? 1 : 0);
@@ -53,74 +43,60 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
     setState(() {});
   }
 
-  Future<void> _openCart() async {
-    final sale = await Navigator.push<Sale>(
-      context,
-      MaterialPageRoute<Sale>(
-        builder: (_) => CartScreen(
-          cart: saleService.cart,
-          calculateTotal: saleService.calculateCartTotal,
-          onAddAnotherItem: () => Navigator.pop(context),
-          onRemoveItem: _removeFromCart,
-          onCheckout: saleService.checkout,
-        ),
-      ),
-    );
-
-    if (sale == null || !mounted) {
-      return;
-    }
-
-    setState(() {
-      _quantities.clear();
-    });
-
-    await Navigator.push<void>(
-      context,
-      MaterialPageRoute<void>(
-        builder: (_) => SaleConfirmationScreen(sale: sale),
-      ),
-    );
+  void _openCart() {
+    final navigator = Navigator.of(context);
+    navigator
+        .push<Sale>(
+          MaterialPageRoute<Sale>(
+            builder: (_) => CartScreen(
+              cart: saleService.cart,
+              calculateTotal: saleService.calculateCartTotal,
+              onAddAnotherItem: () => Navigator.pop(context),
+              onRemoveItem: _removeFromCart,
+              onCheckout: () {
+                final sale = saleService.checkout();
+                _quantities.clear();
+                setState(() {});
+                return sale;
+              },
+            ),
+          ),
+        )
+        .then((sale) {
+          if (sale != null) {
+            navigator.push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => SaleConfirmationScreen(sale: sale),
+              ),
+            );
+          }
+        });
   }
 
   @override
   Widget build(BuildContext context) {
     final products = productService.products;
-    final query = _query.toLowerCase();
-    final filteredProducts = products
-        .where((product) => product.name.toLowerCase().contains(query))
-        .toList();
 
     return Scaffold(
       appBar: AppBar(
-        leading: const AppBackButton(),
+        automaticallyImplyLeading: false,
+        leadingWidth: 56,
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: const Icon(Icons.arrow_back),
+        ),
         title: const Text('Record Sale'),
       ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: TextField(
-              decoration: const InputDecoration(
-                hintText: 'Search products...',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.search),
-              ),
-              onChanged: (value) {
-                setState(() {
-                  _query = value;
-                });
-              },
-            ),
-          ),
           Expanded(
-            child: filteredProducts.isEmpty
-                ? const Center(child: Text('No products found'))
+            child: products.isEmpty
+                ? const Center(child: Text('No products available'))
                 : ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    itemCount: filteredProducts.length,
+                    itemCount: products.length,
                     itemBuilder: (context, index) {
-                      final product = filteredProducts[index];
+                      final product = products[index];
                       final quantity = _quantityFor(product);
 
                       return Card(
@@ -133,7 +109,15 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                               Productcardsummary(product: product),
                               const SizedBox(height: 8),
                               Text('In Stock: ${product.stockQuantity}'),
-                              if (quantity == product.stockQuantity)
+                              if (product.isOutOfStock)
+                                const Text(
+                                  'Out of stock',
+                                  style: TextStyle(
+                                    color: Colors.red,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                )
+                              else if (quantity == product.stockQuantity)
                                 Text('Only ${product.stockQuantity} left'),
                               const SizedBox(height: 8),
                               Row(
@@ -152,7 +136,9 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                                   ),
                                   const Spacer(),
                                   ElevatedButton(
-                                    onPressed: () => _addToCart(product),
+                                    onPressed: product.isOutOfStock
+                                        ? null
+                                        : () => _addToCart(product),
                                     child: const Text('Add'),
                                   ),
                                 ],

@@ -5,9 +5,8 @@ import 'package:sannithi_app/ui/formatter.dart';
 import 'package:sannithi_app/ui/screens/productDetails_screen.dart';
 import 'package:sannithi_app/ui/screens/products_screen.dart';
 import 'package:sannithi_app/ui/screens/sale_history_screen.dart';
+import 'package:sannithi_app/ui/screens/low_stock_alert_screen.dart';
 import 'package:sannithi_app/ui/widgets/appButtonNavigation.dart';
-
-const int _lowStockThreshold = 5;
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.products});
@@ -25,6 +24,18 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _selectedIndex = index;
     });
+  }
+
+  void openLowStock() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => LowStockAlertScreen(
+          showBackButton: true,
+          onChanged: () => setState(() {}),
+        ),
+      ),
+    );
   }
 
   Future<void> _openProductDetails(Product product) async {
@@ -45,13 +56,13 @@ class _HomeScreenState extends State<HomeScreen> {
       _HomeDashboard(
         products: widget.products,
         onProductSelected: _openProductDetails,
-        onViewProducts: () => _selectTab(1),
+        onViewLowStock: openLowStock,
         onViewHistory: () => _selectTab(3),
       ),
       ProductsScreen(product: widget.products),
       const SizedBox.shrink(),
-      SalesHistoryScreen(),
-      const _SettingsScreen(),
+      SalesHistoryScreen(onRecordSaleClosed: () => setState(() {})),
+      LowStockAlertScreen(onChanged: () => setState(() {})),
     ];
 
     return Scaffold(
@@ -62,6 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: AppButtonNavigation(
         currentIndex: _selectedIndex,
         onTap: _selectTab,
+        onRecordSaleClosed: () => setState(() {}),
       ),
     );
   }
@@ -71,13 +83,13 @@ class _HomeDashboard extends StatelessWidget {
   const _HomeDashboard({
     required this.products,
     required this.onProductSelected,
-    required this.onViewProducts,
+    required this.onViewLowStock,
     required this.onViewHistory,
   });
 
   final List<Product> products;
   final ValueChanged<Product> onProductSelected;
-  final VoidCallback onViewProducts;
+  final VoidCallback onViewLowStock;
   final VoidCallback onViewHistory;
 
   int get totalStock {
@@ -89,17 +101,18 @@ class _HomeDashboard extends StatelessWidget {
   }
 
   double get totalValue {
-    double total = 0;
-    for (final product in products) {
-      total += product.stockQuantity * product.price;
-    }
-    return total;
+    final totalCents = products.fold<int>(
+      0,
+      (sum, product) =>
+          sum + (product.price * 100).round() * product.stockQuantity,
+    );
+    return totalCents / 100;
   }
 
   @override
   Widget build(BuildContext context) {
     final lowStockProducts = products
-        .where((product) => product.isLowStock(_lowStockThreshold))
+        .where((product) => product.isLowStock(lowStockThreshold))
         .take(2)
         .toList();
     final recentSales = saleService.salesHistory.reversed.take(2).toList();
@@ -140,7 +153,7 @@ class _HomeDashboard extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           title: const Text('Low Stock Alert'),
           trailing: TextButton(
-            onPressed: onViewProducts,
+            onPressed: onViewLowStock,
             child: const Text('View All >'),
           ),
         ),
@@ -173,7 +186,7 @@ class _HomeDashboard extends StatelessWidget {
                 leading: const Icon(Icons.remove),
                 title: Text(
                   'Stock Out - '
-                  '${sale.items.map((item) => item.product.name).join(', ')}',
+                  '${sale.items.map((item) => item.productName).join(', ')}',
                 ),
                 subtitle: Text(
                   '-${sale.totalQuantity} units\n${formatDateTime(sale.date)}',

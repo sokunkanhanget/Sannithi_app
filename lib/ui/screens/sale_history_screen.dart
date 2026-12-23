@@ -45,18 +45,30 @@ class SalesHistoryScreen extends StatelessWidget {
             ],
           ),
           if (sales.isEmpty)
-            const Card(
+            Card(
               child: Padding(
-                padding: EdgeInsets.all(24),
+                padding: const EdgeInsets.all(24),
                 child: Column(
                   children: [
-                    Icon(Icons.receipt_long_outlined, size: 40),
-                    SizedBox(height: 8),
-                    Text(
-                      'No completed sales yet',
+                    const Icon(Icons.receipt_long_outlined, size: 40),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'No sales recorded yet',
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
-                    Text('Completed sales will appear here.'),
+                    const Text('Completed sales will appear here.'),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.push<void>(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => const RecordSaleScreen(),
+                          ),
+                        ).then((_) => onRecordSaleClosed?.call());
+                      },
+                      child: const Text('Record Sale'),
+                    ),
                   ],
                 ),
               ),
@@ -77,7 +89,7 @@ class SalesHistoryScreen extends StatelessWidget {
                     for (final item in sale.items)
                       ListTile(
                         dense: true,
-                        title: Text(item.product.name),
+                        title: Text(item.productName),
                         subtitle: Text(
                           '${item.quantity} × ${formatMoney(item.unitPrice)}',
                         ),

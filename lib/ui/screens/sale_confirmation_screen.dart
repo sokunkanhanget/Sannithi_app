@@ -15,7 +15,6 @@ class SaleConfirmationScreen extends StatelessWidget {
       appBar: AppBar(
         leading: const AppBackButton(),
         title: const Text('Sale Saved'),
-        centerTitle: true,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -48,9 +47,7 @@ class SaleConfirmationScreen extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            '${item.product.name} × ${item.quantity}',
-                          ),
+                          child: Text('${item.productName} × ${item.quantity}'),
                         ),
                         Text(formatMoney(item.subtotal)),
                       ],

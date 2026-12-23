@@ -1,13 +1,20 @@
 import 'product.dart';
 
 class SaleItem {
-  Product product;
+  final Product product;
   int quantity;
-  double unitPrice; // price at the time of sale
+  final String productId;
+  final String productName;
+  final int unitPriceCents;
 
-  SaleItem(this.product, this.quantity) : unitPrice = product.price;
+  SaleItem(this.product, this.quantity)
+    : productId = product.id,
+      productName = product.name,
+      unitPriceCents = (product.price * 100).round();
 
-  double get subtotal {
-    return unitPrice * quantity;
-  }
+  double get unitPrice => unitPriceCents / 100;
+
+  int get subtotalCents => unitPriceCents * quantity;
+
+  double get subtotal => subtotalCents / 100;
 }

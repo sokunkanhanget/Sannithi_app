@@ -62,7 +62,7 @@ class _CartScreenState extends State<CartScreen> {
                   Card(
                     margin: const EdgeInsets.only(bottom: 12),
                     child: ListTile(
-                      title: Text(item.product.name),
+                      title: Text(item.productName),
                       subtitle: Text(
                         '${item.quantity} × ${formatMoney(item.unitPrice)}',
                       ),

@@ -11,8 +11,15 @@ class AppTheme {
       fontFamily: 'Roboto',
       scaffoldBackgroundColor: background,
       appBarTheme: AppBarTheme(
-        backgroundColor: background,
-        foregroundColor: Colors.black,
+        backgroundColor: const Color(0xFF000080),
+        foregroundColor: Colors.white,
+        scrolledUnderElevation: 0,
+        titleTextStyle: TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 28,
+          fontWeight: FontWeight.w500,
+          color: Colors.white,
+        ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(

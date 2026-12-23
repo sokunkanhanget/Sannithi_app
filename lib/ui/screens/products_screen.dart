@@ -4,11 +4,16 @@ import 'package:sannithi_app/ui/screens/addProduct_screen.dart';
 import 'package:sannithi_app/ui/screens/productDetails_screen.dart';
 import 'package:sannithi_app/ui/widgets/productCard.dart';
 
-class ProductsScreen extends StatelessWidget {
+class ProductsScreen extends StatefulWidget {
   const ProductsScreen({super.key, required this.product});
 
   final List<Product> product;
 
+  @override
+  State<ProductsScreen> createState() => _ProductsScreenState();
+}
+
+class _ProductsScreenState extends State<ProductsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,7 +27,7 @@ class ProductsScreen extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const AddproductScreen()),
-              );
+              ).then((_) => setState(() {}));
             },
             icon: const Icon(Icons.add),
           ),
@@ -30,18 +35,18 @@ class ProductsScreen extends StatelessWidget {
       ),
 
       body: ListView.builder(
-        itemCount: product.length,
+        itemCount: widget.product.length,
         itemBuilder: (context, index) {
           return Productcard(
-            product: product[index],
+            product: widget.product[index],
             onTap: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (context) =>
-                      ProductdetailsScreen(product: product[index]),
+                      ProductdetailsScreen(product: widget.product[index]),
                 ),
-              );
+              ).then((_) => setState(() {}));
             },
           );
         },

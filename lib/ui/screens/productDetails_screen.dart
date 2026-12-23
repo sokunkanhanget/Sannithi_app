@@ -50,52 +50,94 @@ class _ProductdetailsScreenState extends State<ProductdetailsScreen> {
         title: const Text('Product Details'),
         leading: const AppBackButton(),
       ),
-      body: Center(
-        child: Column(
-          children: [
-            Text(
-              product.name,
-              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(product.name,
+                    style: Theme.of(context).textTheme.headlineSmall ?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 8),
+                  Text('\$${product.price}',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 5),
-            Text(
-              formatMoney(product.price),
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w400),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              'Current Stock: ${product.stockQuantity} units',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w200),
-            ),
-            const SizedBox(height: 15),
-            Row(
-              children: [
-                ElevatedButton(
-                  onPressed: stockInPressed,
-                  child: const Text('+ Stock In'),
-                ),
-                const SizedBox(width: 10),
-                ElevatedButton(
-                  onPressed: stockOutPressed,
-                  child: const Text(
-                    '- Stock Out',
-                    style: TextStyle(fontSize: 26),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Current Stock'),
+                        const SizedBox(height: 8),
+                        Text('${product.stockQuantity} units',
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 15),
-            const Text(
-              'Product Information',
-              style: TextStyle(fontSize: 26, fontWeight: FontWeight.w400),
-            ),
-            const SizedBox(height: 8),
-            ListTile(
-              title: const Text('Category'),
-              subtitle: Text(product.category?.name ?? 'No Category'),
-            ),
-          ],
-        ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Category'),
+                        const SizedBox(height: 8),
+                        Text(product.category?.name ?? 'No Category',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: stockInPressed,
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                  child: const Text('+ Stock In'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: stockOutPressed,
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                  child: const Text('- Stock Out'),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

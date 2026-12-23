@@ -22,6 +22,7 @@ class _StockInScreenState extends State<StockInScreen> {
   void confirmStockIn() {
     try {
       productService.addStock(widget.product.id, quantity);
+      widget.product.stockQuantity += quantity;
       widget.onChanged?.call();
 
       setState(() {

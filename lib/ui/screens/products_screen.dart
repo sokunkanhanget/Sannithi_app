@@ -50,6 +50,10 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final products = productService.isDatabaseBacked
+        ? productService.products
+        : widget.product;
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -62,15 +66,15 @@ class _ProductsScreenState extends State<ProductsScreen> {
           ),
         ],
       ),
-      body: widget.product.isEmpty
+      body: products.isEmpty
           ? _buildEmptyState(context)
           : ListView.builder(
-              itemCount: widget.product.length,
+              itemCount: products.length,
               itemBuilder: (context, index) {
                 return Productcard(
-                  product: widget.product[index],
-                  onTap: () => openProductDetails(widget.product[index]),
-                  onDelete: () => deleteProduct(widget.product[index]),
+                  product: products[index],
+                  onTap: () => openProductDetails(products[index]),
+                  onDelete: () => deleteProduct(products[index]),
                 );
               },
             ),

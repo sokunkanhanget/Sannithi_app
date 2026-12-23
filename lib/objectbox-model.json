@@ -1,0 +1,57 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:7884352573280972721",
+      "lastPropertyId": "6:8243446346092790196",
+      "name": "Product",
+      "properties": [
+        {
+          "id": "1:4332915506806771030",
+          "name": "objectBoxId",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:767581097009383700",
+          "name": "id",
+          "type": 9
+        },
+        {
+          "id": "3:4279457596654017357",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "4:5497881001430228610",
+          "name": "categoryName",
+          "type": 9
+        },
+        {
+          "id": "5:3279064839071662399",
+          "name": "price",
+          "type": 8
+        },
+        {
+          "id": "6:8243446346092790196",
+          "name": "stockQuantity",
+          "type": 6
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "1:7884352573280972721",
+  "lastIndexId": "0:0",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

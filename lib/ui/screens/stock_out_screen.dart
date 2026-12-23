@@ -22,6 +22,7 @@ class _StockOutScreenState extends State<StockOutScreen> {
   void confirmStockOut() {
     try {
       productService.reduceStock(widget.product.id, quantity);
+      widget.product.stockQuantity -= quantity;
       widget.onChanged?.call();
 
       setState(() {

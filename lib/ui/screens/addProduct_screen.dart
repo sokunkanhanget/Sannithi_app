@@ -36,15 +36,11 @@ class AddproductScreen extends StatelessWidget {
       body: Center(
         child: Column(
           children: [
-<<<<<<< HEAD
-            Apptextfield(product: product, category: Category('others')),
-=======
             Apptextfield(
               product: product,
               category: Category('others'),
               onSave: productService.addProduct,
             ),
->>>>>>> 36bc7e8 (update edit and add product feature)
           ],
         ),
       ),

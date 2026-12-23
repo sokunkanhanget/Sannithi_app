@@ -16,18 +16,29 @@ class ProductsScreen extends StatefulWidget {
 }
 
 class _ProductsScreenState extends State<ProductsScreen> {
-<<<<<<< HEAD
-=======
 
-  void addProduct() async {
-    final addedProduct = await Navigator.push<Product>(
+  void addProduct() {
+    Navigator.push<Product>(
       context,
       MaterialPageRoute<Product>(builder: (_) => const AddproductScreen()),
-    );
+    ).then((addedProduct) {
+      if (addedProduct != null && mounted) {
+        setState(() {});
+      }
+    });
+  }
 
-    if (addedProduct != null) {
-      setState(() {});
-    }
+  void openProductDetails(Product product) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProductdetailsScreen(product: product),
+      ),
+    ).then((_) {
+      if (mounted) {
+        setState(() {});
+      }
+    });
   }
 
   void deleteProduct(Product product) {
@@ -39,7 +50,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
     }
   }
 
->>>>>>> 36bc7e8 (update edit and add product feature)
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,16 +59,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
         actions: [
           IconButton(
             tooltip: 'Add product',
-<<<<<<< HEAD
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const AddproductScreen()),
-              ).then((_) => setState(() {}));
-            },
-=======
             onPressed: addProduct,
->>>>>>> 36bc7e8 (update edit and add product feature)
             icon: const Icon(Icons.add),
           ),
         ],
@@ -68,15 +69,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
         itemBuilder: (context, index) {
           return Productcard(
             product: widget.product[index],
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>
-                      ProductdetailsScreen(product: widget.product[index]),
-                ),
-              ).then((_) => setState(() {}));
-            },
+            onTap: () => openProductDetails(widget.product[index]),
             onDelete: () => deleteProduct(widget.product[index]),
           );
         },

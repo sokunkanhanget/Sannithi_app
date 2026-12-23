@@ -4,6 +4,7 @@ import 'package:sannithi_app/model/product.dart';
 import 'package:sannithi_app/ui/formatter.dart';
 import 'package:sannithi_app/ui/screens/productDetails_screen.dart';
 import 'package:sannithi_app/ui/screens/products_screen.dart';
+import 'package:sannithi_app/ui/screens/record_sale_screen.dart';
 import 'package:sannithi_app/ui/screens/sale_history_screen.dart';
 import 'package:sannithi_app/ui/screens/low_stock_alert_screen.dart';
 import 'package:sannithi_app/ui/widgets/appButtonNavigation.dart';
@@ -60,8 +61,8 @@ class _HomeScreenState extends State<HomeScreen> {
         onViewHistory: () => _selectTab(3),
       ),
       ProductsScreen(product: widget.products),
-      const SizedBox.shrink(),
-      SalesHistoryScreen(onRecordSaleClosed: () => setState(() {})),
+      RecordSaleScreen(),
+      SalesHistoryScreen(onRecordSale: () => _selectTab(2)),
       LowStockAlertScreen(onChanged: () => setState(() {})),
     ];
 
@@ -73,7 +74,6 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: AppButtonNavigation(
         currentIndex: _selectedIndex,
         onTap: _selectTab,
-        onRecordSaleClosed: () => setState(() {}),
       ),
     );
   }

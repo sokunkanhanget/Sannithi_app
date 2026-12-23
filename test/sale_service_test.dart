@@ -70,6 +70,41 @@ void main() {
     expect(service.getTotalRevenue(), 9.0);
   });
 
+  test('sale items keep immutable product details after product edits', () {
+    service.addToCart('P001', 2);
+    final sale = service.checkout();
+
+    productService.editProduct('P001', name: 'Renamed item', price: 3.75);
+
+    expect(sale.items.single.productId, 'P001');
+    expect(sale.items.single.productName, 'Item 1');
+    expect(sale.items.single.unitPrice, 2.5);
+  });
+
+  test('deleting a product removes it from the cart', () {
+    service.addToCart('P001', 2);
+    service.addToCart('P002', 1);
+
+    service.deleteProduct('P001');
+
+    expect(service.cart.map((item) => item.productId), ['P002']);
+    expect(productService.findById('P001'), isNull);
+  });
+
+  test('currency totals add whole cents without floating point drift', () {
+    productService.addProduct(TestProduct('P003', 'Third item', 0.1, 10));
+    productService.addProduct(TestProduct('P004', 'Fourth item', 0.2, 10));
+    service.addToCart('P003', 1);
+    service.addToCart('P004', 1);
+
+    expect(service.calculateCartTotalCents(), 30);
+    expect(service.calculateCartTotal(), 0.3);
+
+    final sale = service.checkout();
+    expect(sale.totalAmountCents, 30);
+    expect(service.getTotalRevenueCents(), 30);
+  });
+
   test('quantity above available stock is blocked', () {
     expect(() {
       service.addToCart('P001', 11);

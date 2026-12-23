@@ -5,9 +5,14 @@ import 'package:sannithi_app/ui/screens/record_sale_screen.dart';
 import 'package:sannithi_app/ui/widgets/app_back_button.dart';
 
 class SalesHistoryScreen extends StatelessWidget {
-  const SalesHistoryScreen({super.key, this.showBackButton = false});
+  const SalesHistoryScreen({
+    super.key,
+    this.showBackButton = false,
+    this.onRecordSaleClosed,
+  });
 
   final bool showBackButton;
+  final VoidCallback? onRecordSaleClosed;
 
   @override
   Widget build(BuildContext context) {
@@ -59,12 +64,12 @@ class SalesHistoryScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: () {
-                        Navigator.push(
+                        Navigator.push<void>(
                           context,
                           MaterialPageRoute<void>(
                             builder: (_) => const RecordSaleScreen(),
                           ),
-                        );
+                        ).then((_) => onRecordSaleClosed?.call());
                       },
                       child: const Text('Record Sale'),
                     ),
@@ -88,7 +93,7 @@ class SalesHistoryScreen extends StatelessWidget {
                     for (final item in sale.items)
                       ListTile(
                         dense: true,
-                        title: Text(item.product.name),
+                        title: Text(item.productName),
                         subtitle: Text(
                           '${item.quantity} × ${formatMoney(item.unitPrice)}',
                         ),

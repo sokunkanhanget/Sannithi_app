@@ -1,11 +1,25 @@
 String formatMoney(double amount) {
-  return '\$${amount.toStringAsFixed(2)}';
+  final cents = (amount * 100).round();
+  final dollars = cents.abs() ~/ 100;
+  final remainingCents = (cents.abs() % 100).toString().padLeft(2, '0');
+  final sign = cents < 0 ? '-' : '';
+  return '\$$sign$dollars.$remainingCents';
 }
 
 String formatDateTime(DateTime d) {
   List<String> months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
   int hour = d.hour % 12;
   if (hour == 0) {

@@ -12,6 +12,7 @@ class EditproductScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+<<<<<<< HEAD
         automaticallyImplyLeading: false,
         leadingWidth: 56,
         title: const Text('Edit Product'),
@@ -26,7 +27,12 @@ class EditproductScreen extends StatelessWidget {
             ),
           ],
         ),
+=======
+        title: const Text('Edit Product'),
+        leading: const AppBackButton(),
+>>>>>>> 36bc7e8 (update edit and add product feature)
       ),
+      body: Apptextfield(category: product.category, product: product),
     );
   }
 }

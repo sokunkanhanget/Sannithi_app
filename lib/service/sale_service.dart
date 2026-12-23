@@ -38,9 +38,11 @@ class SaleService {
       inCart = existing.quantity;
     }
 
-    if (inCart + quantity > product.stockQuantity) {
+    final availableStock = product.stockQuantity - inCart;
+    if (quantity > availableStock) {
       throw InventoryException(
-        'Not enough stock (available: ${product.stockQuantity})',
+        'Not enough stock (available: '
+        '${availableStock > 0 ? availableStock : 0})',
       );
     }
 

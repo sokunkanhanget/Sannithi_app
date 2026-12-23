@@ -16,7 +16,6 @@ class ProductsScreen extends StatefulWidget {
 }
 
 class _ProductsScreenState extends State<ProductsScreen> {
-
   void addProduct() {
     Navigator.push<Product>(
       context,
@@ -31,9 +30,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
   void openProductDetails(Product product) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => ProductdetailsScreen(product: product),
-      ),
+      MaterialPageRoute(builder: (_) => ProductdetailsScreen(product: product)),
     ).then((_) {
       if (mounted) {
         setState(() {});
@@ -46,7 +43,8 @@ class _ProductsScreenState extends State<ProductsScreen> {
       productService.deleteProduct(product.id);
       setState(() {});
     } on InventoryException catch (error) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
     }
   }
 
@@ -64,15 +62,49 @@ class _ProductsScreenState extends State<ProductsScreen> {
           ),
         ],
       ),
-      body: ListView.builder(
-        itemCount: widget.product.length,
-        itemBuilder: (context, index) {
-          return Productcard(
-            product: widget.product[index],
-            onTap: () => openProductDetails(widget.product[index]),
-            onDelete: () => deleteProduct(widget.product[index]),
-          );
-        },
+      body: widget.product.isEmpty
+          ? _buildEmptyState(context)
+          : ListView.builder(
+              itemCount: widget.product.length,
+              itemBuilder: (context, index) {
+                return Productcard(
+                  product: widget.product[index],
+                  onTap: () => openProductDetails(widget.product[index]),
+                  onDelete: () => deleteProduct(widget.product[index]),
+                );
+              },
+            ),
+    );
+  }
+
+  Widget _buildEmptyState(BuildContext context) {
+    final primaryColor = Theme.of(context).colorScheme.primary;
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.inventory_2_outlined, size: 48, color: primaryColor),
+            const SizedBox(height: 16),
+            const Text(
+              'No products yet',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Add your first product to start tracking stock.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              onPressed: addProduct,
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('Add Product'),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -32,23 +32,23 @@ class SalesHistoryScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Card(
-                  child: ListTile(
-                    title: const Text('Completed Sales'),
-                    subtitle: Text('${sales.length}'),
-                  ),
+                child: _summaryCard(
+                  context,
+                  'Completed Sales',
+                  '${sales.length}',
                 ),
               ),
+              const SizedBox(width: 12),
               Expanded(
-                child: Card(
-                  child: ListTile(
-                    title: const Text('Total Revenue'),
-                    subtitle: Text(formatMoney(saleService.getTotalRevenue())),
-                  ),
+                child: _summaryCard(
+                  context,
+                  'Total Revenue',
+                  formatMoney(saleService.getTotalRevenue()),
                 ),
               ),
             ],
           ),
+          const SizedBox(height: 16),
           if (sales.isEmpty)
             Card(
               child: Padding(
@@ -64,7 +64,8 @@ class SalesHistoryScreen extends StatelessWidget {
                     const Text('Completed sales will appear here.'),
                     const SizedBox(height: 16),
                     ElevatedButton(
-                      onPressed: onRecordSale ??
+                      onPressed:
+                          onRecordSale ??
                           () {
                             Navigator.push<void>(
                               context,
@@ -82,9 +83,25 @@ class SalesHistoryScreen extends StatelessWidget {
           else
             for (final sale in sales)
               Card(
+                margin: const EdgeInsets.only(bottom: 12),
+                elevation: 0,
+                color: const Color(0xFFF9FAFC),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
                 child: ExpansionTile(
+                  tilePadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                   title: Text(
                     'Sale ${sale.id} · ${formatMoney(sale.totalAmount)}',
+                    style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   subtitle: Text(
                     '${formatDateTime(sale.date)} · '
@@ -95,6 +112,7 @@ class SalesHistoryScreen extends StatelessWidget {
                     for (final item in sale.items)
                       ListTile(
                         dense: true,
+                        contentPadding: EdgeInsets.zero,
                         title: Text(item.productName),
                         subtitle: Text(
                           '${item.quantity} × ${formatMoney(item.unitPrice)}',
@@ -105,6 +123,33 @@ class SalesHistoryScreen extends StatelessWidget {
                 ),
               ),
         ],
+      ),
+    );
+  }
+
+  Widget _summaryCard(BuildContext context, String title, String value) {
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 0,
+      color: const Color(0xFFF6F8FC),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.bodyMedium),
+            const SizedBox(height: 8),
+            Text(
+              value,
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
       ),
     );
   }

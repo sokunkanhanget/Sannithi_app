@@ -23,14 +23,7 @@ class AddproductScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Add Product,',
-          style: TextStyle(
-            fontSize: 28,
-            color: Colors.black,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
+        title: const Text('Add Product'),
         leading: const AppBackButton(),
       ),
       body: Center(

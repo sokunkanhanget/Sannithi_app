@@ -148,11 +148,25 @@ void main() {
   });
 
   test('adding the same product twice cannot be more than total stock', () {
-    service.addToCart('P001', 6);
-    expect(() {
-      service.addToCart('P001', 5);
-    }, throwsA(isA<InventoryException>()));
-    expect(service.cart[0].quantity, 6);
+    service.addToCart('P001', 1);
+    expect(
+      () => service.addToCart('P001', 10),
+      throwsA(
+        isA<InventoryException>().having(
+          (error) => error.message,
+          'message',
+          'Not enough stock (available: 9)',
+        ),
+      ),
+    );
+    expect(service.cart.single.quantity, 1);
+
+    service.addToCart('P001', 9);
+    expect(service.cart.single.quantity, 10);
+    expect(stockOf('P001'), 10);
+
+    service.checkout();
+    expect(stockOf('P001'), 0);
   });
 
   test('failed checkout leaves all stock untouched', () {

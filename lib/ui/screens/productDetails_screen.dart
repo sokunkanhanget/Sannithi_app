@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:sannithi_app/model/product.dart';
-import 'package:sannithi_app/ui/formatter.dart';
 import 'package:sannithi_app/ui/screens/stock_in_screen.dart';
 import 'package:sannithi_app/ui/screens/stock_out_screen.dart';
 import 'package:sannithi_app/ui/widgets/app_back_button.dart';

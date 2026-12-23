@@ -49,10 +49,7 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: const AppBackButton(),
-        title: const Text('Cart'),
-      ),
+      appBar: AppBar(leading: const AppBackButton(), title: const Text('Cart')),
       body: widget.cart.isEmpty
           ? const Center(child: Text('Your cart is empty'))
           : ListView(
@@ -79,16 +76,23 @@ class _CartScreenState extends State<CartScreen> {
                       ),
                     ),
                   ),
-                OutlinedButton(
-                  onPressed: widget.onAddAnotherItem,
-                  child: const Text('+ Add another item'),
+                SizedBox(
+                  height: 52,
+                  child: OutlinedButton.icon(
+                    onPressed: widget.onAddAnotherItem,
+                    icon: const Icon(Icons.add_rounded),
+                    label: const Text('Add another item'),
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.black),
-                    borderRadius: BorderRadius.circular(5),
+                    color: const Color(0xFFF6F8FC),
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.outlineVariant,
+                    ),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Column(
                     children: [
@@ -111,9 +115,13 @@ class _CartScreenState extends State<CartScreen> {
             ),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.all(16),
-        child: ElevatedButton(
-          onPressed: widget.cart.isEmpty ? null : _confirmSale,
-          child: const Text('Confirm Sale'),
+        child: SizedBox(
+          height: 56,
+          child: ElevatedButton.icon(
+            onPressed: widget.cart.isEmpty ? null : _confirmSale,
+            icon: const Icon(Icons.check_rounded),
+            label: const Text('Confirm Sale'),
+          ),
         ),
       ),
     );

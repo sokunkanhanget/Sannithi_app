@@ -19,7 +19,11 @@ class SaleConfirmationScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Icon(Icons.check_circle_outline, size: 72),
+          Icon(
+            Icons.check_circle_rounded,
+            size: 72,
+            color: Theme.of(context).colorScheme.primary,
+          ),
           const SizedBox(height: 12),
           const Text(
             'Record Sale Complete',
@@ -31,8 +35,11 @@ class SaleConfirmationScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.black),
-              borderRadius: BorderRadius.circular(5),
+              color: const Color(0xFFF6F8FC),
+              border: Border.all(
+                color: Theme.of(context).colorScheme.outlineVariant,
+              ),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,16 +87,19 @@ class SaleConfirmationScreen extends StatelessWidget {
           children: [
             SizedBox(
               width: double.infinity,
-              child: OutlinedButton(
+              height: 52,
+              child: ElevatedButton(
                 onPressed: () {
                   Navigator.pop(context);
                 },
                 child: const Text('New Sale'),
               ),
             ),
+            const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
-              child: OutlinedButton(
+              height: 52,
+              child: OutlinedButton.icon(
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -99,7 +109,8 @@ class SaleConfirmationScreen extends StatelessWidget {
                     ),
                   );
                 },
-                child: const Text('View Sales History'),
+                icon: const Icon(Icons.history_rounded),
+                label: const Text('View Sales History'),
               ),
             ),
           ],

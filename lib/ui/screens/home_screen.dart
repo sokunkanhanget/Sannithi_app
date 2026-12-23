@@ -112,6 +112,7 @@ class _HomeDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final lowStockProducts = products
         .where((product) => product.isLowStock(lowStockThreshold))
         .take(2)
@@ -123,10 +124,16 @@ class _HomeDashboard extends StatelessWidget {
       children: [
         Card(
           child: ListTile(
-            title: const Text('Total Products'),
+            title: const Text(
+              'Total Products',
+              style: TextStyle(fontWeight: FontWeight.w500),
+            ),
             subtitle: Text(
               '${products.length}',
-              style: Theme.of(context).textTheme.headlineSmall,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ),
@@ -136,23 +143,34 @@ class _HomeDashboard extends StatelessWidget {
               child: Card(
                 child: ListTile(
                   title: const Text('Total Stock'),
-                  subtitle: Text('$totalStock units'),
+                  subtitle: Text(
+                    '$totalStock units',
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
                 ),
               ),
             ),
+            const SizedBox(width: 8),
             Expanded(
               child: Card(
                 child: ListTile(
                   title: const Text('Total Value'),
-                  subtitle: Text(formatMoney(totalValue)),
+                  subtitle: Text(
+                    formatMoney(totalValue),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
                 ),
               ),
             ),
           ],
         ),
+        const SizedBox(height: 4),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Low Stock Alert'),
+          title: const Text(
+            'Low Stock Alert',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
           trailing: TextButton(
             onPressed: onViewLowStock,
             child: const Text('View All >'),
@@ -170,9 +188,13 @@ class _HomeDashboard extends StatelessWidget {
                 onTap: () => onProductSelected(product),
               ),
             ),
+        const SizedBox(height: 4),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Recent Activity'),
+          title: const Text(
+            'Recent Activity',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
           trailing: TextButton(
             onPressed: onViewHistory,
             child: const Text('View All >'),
@@ -196,27 +218,8 @@ class _HomeDashboard extends StatelessWidget {
                 onTap: onViewHistory,
               ),
             ),
-        const Card(
-          child: ListTile(
-            title: Text('Keep your inventory organized and in control!'),
-          ),
-        ),
       ],
     );
   }
 }
 
-class _SettingsScreen extends StatelessWidget {
-  const _SettingsScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: const Text('Settings'),
-      ),
-      body: const Center(child: Text('Settings are not implemented yet.')),
-    );
-  }
-}

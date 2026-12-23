@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:sannithi_app/app_service.dart';
 import 'package:sannithi_app/ui/formatter.dart';
+import 'package:sannithi_app/ui/screens/record_sale_screen.dart';
 import 'package:sannithi_app/ui/widgets/app_back_button.dart';
 
 class SalesHistoryScreen extends StatelessWidget {
   const SalesHistoryScreen({
     super.key,
     this.showBackButton = false,
+    this.onRecordSale,
+    this.onRecordSaleClosed,
   });
 
   final bool showBackButton;
+  final VoidCallback? onRecordSale;
+  final VoidCallback? onRecordSaleClosed;
 
   @override
   Widget build(BuildContext context) {
@@ -59,14 +64,15 @@ class SalesHistoryScreen extends StatelessWidget {
                     const Text('Completed sales will appear here.'),
                     const SizedBox(height: 16),
                     ElevatedButton(
-                      onPressed: () {
-                        Navigator.push<void>(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (_) => const RecordSaleScreen(),
-                          ),
-                        ).then((_) => onRecordSaleClosed?.call());
-                      },
+                      onPressed: onRecordSale ??
+                          () {
+                            Navigator.push<void>(
+                              context,
+                              MaterialPageRoute<void>(
+                                builder: (_) => const RecordSaleScreen(),
+                              ),
+                            ).then((_) => onRecordSaleClosed?.call());
+                          },
                       child: const Text('Record Sale'),
                     ),
                   ],

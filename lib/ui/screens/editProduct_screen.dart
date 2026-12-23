@@ -17,16 +17,7 @@ class EditproductScreen extends StatelessWidget {
         title: const Text('Edit Product'),
         leading: const AppBackButton(),
       ),
-      body: Center(
-        child: Column(
-          children: [
-            Apptextfield(
-              category: product.category,
-              product: product,
-            ),
-          ],
-        ),
-      ),
+      body: Apptextfield(category: product.category, product: product),
     );
   }
 }

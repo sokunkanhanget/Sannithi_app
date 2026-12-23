@@ -80,11 +80,6 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        leadingWidth: 56,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.arrow_back),
-        ),
         title: const Text('Record Sale'),
       ),
       body: Column(

@@ -13,28 +13,10 @@ class AppBackButton extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
+    return IconButton(
       onPressed: onPressed ?? () => Navigator.pop(context),
-      style: OutlinedButton.styleFrom(
-        fixedSize: Size(55, 20),
-        padding: EdgeInsets.zero,
-        foregroundColor: Colors.black,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(5),
-        ),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        visualDensity: VisualDensity.compact,
-        side: const BorderSide(
-          color: Colors.black,
-        ),
-      ),
-      child: Text(label,
-        style: TextStyle(
-          fontSize: 16,
-        ),
-      ),
+      tooltip: label,
+      icon: const Icon(Icons.arrow_back),
     );
-    
   }
-
 }

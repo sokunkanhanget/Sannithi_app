@@ -1,16 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:sannithi_app/app_service.dart';
 import 'package:sannithi_app/ui/formatter.dart';
+import 'package:sannithi_app/ui/widgets/app_back_button.dart';
 
 class SalesHistoryScreen extends StatelessWidget {
-  const SalesHistoryScreen({super.key});
+  const SalesHistoryScreen({
+    super.key,
+    this.showBackButton = false,
+  });
+
+  final bool showBackButton;
 
   @override
   Widget build(BuildContext context) {
     final sales = saleService.salesHistory.reversed.toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('History')),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: showBackButton ? const AppBackButton() : null,
+        title: const Text('History'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

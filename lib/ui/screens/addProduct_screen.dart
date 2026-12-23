@@ -32,7 +32,7 @@ class AddproductScreen extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        leading: AppBackButton(),
+        leading: const AppBackButton(),
       ),
       body: Center(
         child: Column(

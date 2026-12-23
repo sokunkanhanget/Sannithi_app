@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sannithi_app/app_service.dart';
 import 'package:sannithi_app/model/product.dart';
 import 'package:sannithi_app/ui/widgets/appTextField.dart';
 import 'package:sannithi_app/ui/widgets/app_back_button.dart';
@@ -17,7 +18,11 @@ class EditproductScreen extends StatelessWidget {
         title: const Text('Edit Product'),
         leading: const AppBackButton(),
       ),
-      body: Apptextfield(category: product.category, product: product),
+      body: Apptextfield(
+        category: product.category,
+        product: product,
+        onSave: productService.updateProduct,
+      ),
     );
   }
 }

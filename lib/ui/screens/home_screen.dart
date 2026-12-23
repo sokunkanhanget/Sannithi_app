@@ -54,14 +54,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final products = productService.isDatabaseBacked
+        ? productService.products
+        : widget.products;
     final pages = <Widget>[
       _HomeDashboard(
-        products: widget.products,
+        products: products,
         onProductSelected: _openProductDetails,
         onViewLowStock: openLowStock,
         onViewHistory: () => _selectTab(3),
       ),
-      ProductsScreen(product: widget.products),
+      ProductsScreen(product: products),
       RecordSaleScreen(),
       SalesHistoryScreen(onRecordSale: () => _selectTab(2)),
       LowStockAlertScreen(onChanged: () => setState(() {})),

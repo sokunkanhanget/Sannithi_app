@@ -8,10 +8,12 @@ class SalesHistoryScreen extends StatelessWidget {
   const SalesHistoryScreen({
     super.key,
     this.showBackButton = false,
+    this.onRecordSale,
     this.onRecordSaleClosed,
   });
 
   final bool showBackButton;
+  final VoidCallback? onRecordSale;
   final VoidCallback? onRecordSaleClosed;
 
   @override
@@ -21,7 +23,6 @@ class SalesHistoryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        leadingWidth: 56,
         leading: showBackButton ? const AppBackButton() : null,
         title: const Text('History'),
       ),
@@ -63,14 +64,15 @@ class SalesHistoryScreen extends StatelessWidget {
                     const Text('Completed sales will appear here.'),
                     const SizedBox(height: 16),
                     ElevatedButton(
-                      onPressed: () {
-                        Navigator.push<void>(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (_) => const RecordSaleScreen(),
-                          ),
-                        ).then((_) => onRecordSaleClosed?.call());
-                      },
+                      onPressed: onRecordSale ??
+                          () {
+                            Navigator.push<void>(
+                              context,
+                              MaterialPageRoute<void>(
+                                builder: (_) => const RecordSaleScreen(),
+                              ),
+                            ).then((_) => onRecordSaleClosed?.call());
+                          },
                       child: const Text('Record Sale'),
                     ),
                   ],

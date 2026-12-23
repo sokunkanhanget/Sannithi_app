@@ -1,19 +1,19 @@
-import 'dart:collection';
-
 import 'package:flutter/material.dart';
+import 'package:sannithi_app/exception/inventory_exception.dart';
 import 'package:sannithi_app/model/category.dart';
 import 'package:sannithi_app/model/product.dart';
 
-class Apptextfield extends StatefulWidget{
-
+class Apptextfield extends StatefulWidget {
   const Apptextfield({
     super.key,
     this.category,
-    required this.product
+    this.onSave,
+    required this.product,
   });
 
   final Product product;
   final Category? category;
+  final ValueChanged<Product>? onSave;
 
   @override
   State<Apptextfield> createState() => _ApptextfieldState();
@@ -29,9 +29,7 @@ class _ApptextfieldState extends State<Apptextfield> {
   void initState() {
     super.initState();
 
-    nameController = TextEditingController(
-      text: widget.product.name,
-    );
+    nameController = TextEditingController(text: widget.product.name);
 
     priceController = TextEditingController(
       text: widget.product.price.toString(),
@@ -41,7 +39,20 @@ class _ApptextfieldState extends State<Apptextfield> {
       text: widget.product.stockQuantity.toString(),
     );
 
-    selectedCategory = widget.product.category;
+    final currentCategory = widget.product.category ?? widget.category;
+    if (currentCategory != null) {
+      for (final category in categories) {
+        if (category.name == currentCategory.name) {
+          selectedCategory = category;
+          break;
+        }
+      }
+
+      if (selectedCategory == null) {
+        categories.add(currentCategory);
+        selectedCategory = currentCategory;
+      }
+    }
   }
 
   @override
@@ -52,7 +63,6 @@ class _ApptextfieldState extends State<Apptextfield> {
     super.dispose();
   }
 
-
   final List<Category> categories = [
     Category('Fruits'),
     Category('Vegetables'),
@@ -62,12 +72,12 @@ class _ApptextfieldState extends State<Apptextfield> {
   ];
 
   void onSavedPressed() {
-    final name = nameController.text;
+    final name = nameController.text.trim();
     final price = double.tryParse(priceController.text);
     final stock = int.tryParse(stockController.text);
     final category = selectedCategory;
 
-    if (price == null || stock == null || category == null) {
+    if (name.isEmpty || price == null || price <= 0 || stock == null || stock < 0 || category == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please fill in all fields correctly')),
       );
@@ -79,122 +89,118 @@ class _ApptextfieldState extends State<Apptextfield> {
     widget.product.stockQuantity = stock;
     widget.product.category = category;
 
-    Navigator.pop(context, widget.product); 
+    try {
+      widget.onSave?.call(widget.product);
+    } on InventoryException catch (error) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
+      return;
+    }
+
+    Navigator.pop(context, widget.product);
   }
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Product Name',
-            style: TextStyle(
-
-            ),
-          ),
-          SizedBox(height: 5,),
+          const Text('Product Name'),
+          const SizedBox(height: 5),
           TextField(
             decoration: InputDecoration(
               hintText: 'Input product name',
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(3),
-                borderSide: BorderSide.none
               ),
-
             ),
             controller: nameController,
           ),
-          SizedBox(height: 8,),
-
+          const SizedBox(height: 8),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Column(
-                children: [
-                  Text('Price',
-                    style: TextStyle(
-                      fontSize: 24,
-                      color: Colors.black,
-                    ),
-                  ),
-                  SizedBox(height: 5,),
-                  TextField(
-                    decoration: InputDecoration(
-                      hintText: 'Input product price',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(3),
-                        borderSide: BorderSide.none,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text('Price'),
+                    const SizedBox(height: 5),
+                    TextField(
+                      decoration: const InputDecoration(
+                        hintText: 'Input product price',
+                        border: OutlineInputBorder(),
+                        filled: true,
                       ),
-                      filled: true,
-                      fillColor: Colors.grey
-                    ),
-                    controller: priceController,
-
-                  ),                
-                ],
-              ),
-              Column(
-                children: [
-                  Text('Stock Quantity',
-                    style: TextStyle(
-                      fontSize: 24,
-                      color: Colors.black
-                    ),
-                  ),
-                  SizedBox(height: 5,),
-                  TextField(
-                    decoration: InputDecoration(
-                      hintText: 'Input product price',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(3),
-                        borderSide: BorderSide.none,
+                      controller: priceController,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
                       ),
-                      filled: true,
-                      fillColor: Colors.grey
                     ),
-                    controller: stockController,
-
-                  ),                
-                ],
+                  ],
+                ),
               ),
-            ]
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text('Stock Quantity'),
+                    const SizedBox(height: 5),
+                    TextField(
+                      decoration: const InputDecoration(
+                        hintText: 'Input stock quantity',
+                        border: OutlineInputBorder(),
+                        filled: true,
+                      ),
+                      controller: stockController,
+                      keyboardType: TextInputType.number,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          SizedBox(height: 10,),
-
+          const SizedBox(height: 10),
           DropdownButtonFormField<Category>(
             initialValue: selectedCategory,
-            decoration: InputDecoration(
-              border: OutlineInputBorder(),
-            ),
-            hint: Text('Select Category'),
+            decoration: const InputDecoration(border: OutlineInputBorder()),
+            hint: const Text('Select Category'),
             items: categories.map((category) {
               return DropdownMenuItem<Category>(
                 value: category,
                 child: Text(category.name),
               );
-            }).toList() , 
+            }).toList(),
             onChanged: (value) {
               setState(() {
                 selectedCategory = value;
               });
-            }
+            },
           ),
-          SizedBox(height: 1),
-
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.lightBlue,
-              borderRadius: BorderRadius.circular(5),
-            ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
             child: ElevatedButton(
-              onPressed: onSavedPressed, 
-              child: Text('Save',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w400,
+              onPressed: onSavedPressed,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.lightBlueAccent,
+                minimumSize: const Size(200, 50),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
                 ),
-              )
+              ),
+              child: const Text(
+                'Save',
+                style: TextStyle(
+                  fontSize: 18, 
+                  color: Colors.white
+                ),
+              ),
             ),
-          )
+          ),
         ],
       ),
     );

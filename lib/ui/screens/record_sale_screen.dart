@@ -6,7 +6,6 @@ import 'package:sannithi_app/model/sale.dart';
 import 'package:sannithi_app/model/sale_item.dart';
 import 'package:sannithi_app/ui/screens/cart_screen.dart';
 import 'package:sannithi_app/ui/screens/sale_confirmation_screen.dart';
-import 'package:sannithi_app/ui/widgets/app_back_button.dart';
 import 'package:sannithi_app/ui/widgets/productCardSummary.dart';
 import 'package:sannithi_app/ui/widgets/quantity_selector.dart';
 
@@ -19,14 +18,6 @@ class RecordSaleScreen extends StatefulWidget {
 
 class _RecordSaleScreenState extends State<RecordSaleScreen> {
   final Map<String, int> _quantities = {};
-
-  @override
-  void dispose() {
-    for (final item in saleService.cart.toList()) {
-      saleService.removeFromCart(item.product.id);
-    }
-    super.dispose();
-  }
 
   int _quantityFor(Product product) {
     return _quantities[product.id] ?? (product.stockQuantity > 0 ? 1 : 0);
@@ -52,34 +43,34 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
     setState(() {});
   }
 
-  Future<void> _openCart() async {
-    final sale = await Navigator.push<Sale>(
-      context,
-      MaterialPageRoute<Sale>(
-        builder: (_) => CartScreen(
-          cart: saleService.cart,
-          calculateTotal: saleService.calculateCartTotal,
-          onAddAnotherItem: () => Navigator.pop(context),
-          onRemoveItem: _removeFromCart,
-          onCheckout: saleService.checkout,
-        ),
-      ),
-    );
-
-    if (sale == null || !mounted) {
-      return;
-    }
-
-    setState(() {
-      _quantities.clear();
-    });
-
-    await Navigator.push<void>(
-      context,
-      MaterialPageRoute<void>(
-        builder: (_) => SaleConfirmationScreen(sale: sale),
-      ),
-    );
+  void _openCart() {
+    final navigator = Navigator.of(context);
+    navigator
+        .push<Sale>(
+          MaterialPageRoute<Sale>(
+            builder: (_) => CartScreen(
+              cart: saleService.cart,
+              calculateTotal: saleService.calculateCartTotal,
+              onAddAnotherItem: () => Navigator.pop(context),
+              onRemoveItem: _removeFromCart,
+              onCheckout: () {
+                final sale = saleService.checkout();
+                _quantities.clear();
+                setState(() {});
+                return sale;
+              },
+            ),
+          ),
+        )
+        .then((sale) {
+          if (sale != null) {
+            navigator.push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => SaleConfirmationScreen(sale: sale),
+              ),
+            );
+          }
+        });
   }
 
   @override
@@ -90,7 +81,10 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         leadingWidth: 56,
-        leading: const AppBackButton(),
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: const Icon(Icons.arrow_back),
+        ),
         title: const Text('Record Sale'),
       ),
       body: Column(

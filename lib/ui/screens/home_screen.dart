@@ -61,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       ProductsScreen(product: widget.products),
       const SizedBox.shrink(),
-      SalesHistoryScreen(),
+      SalesHistoryScreen(onRecordSaleClosed: () => setState(() {})),
       LowStockAlertScreen(onChanged: () => setState(() {})),
     ];
 
@@ -73,6 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: AppButtonNavigation(
         currentIndex: _selectedIndex,
         onTap: _selectTab,
+        onRecordSaleClosed: () => setState(() {}),
       ),
     );
   }
@@ -100,11 +101,12 @@ class _HomeDashboard extends StatelessWidget {
   }
 
   double get totalValue {
-    double total = 0;
-    for (final product in products) {
-      total += product.stockQuantity * product.price;
-    }
-    return total;
+    final totalCents = products.fold<int>(
+      0,
+      (sum, product) =>
+          sum + (product.price * 100).round() * product.stockQuantity,
+    );
+    return totalCents / 100;
   }
 
   @override
@@ -184,7 +186,7 @@ class _HomeDashboard extends StatelessWidget {
                 leading: const Icon(Icons.remove),
                 title: Text(
                   'Stock Out - '
-                  '${sale.items.map((item) => item.product.name).join(', ')}',
+                  '${sale.items.map((item) => item.productName).join(', ')}',
                 ),
                 subtitle: Text(
                   '-${sale.totalQuantity} units\n${formatDateTime(sale.date)}',

@@ -6,16 +6,18 @@ class AppButtonNavigation extends StatelessWidget {
     super.key,
     required this.currentIndex,
     required this.onTap,
+    required this.onRecordSaleClosed,
   });
 
   final int currentIndex;
   final Function(int) onTap;
+  final VoidCallback onRecordSaleClosed;
 
   void recordSalePressed(BuildContext context) {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => const RecordSaleScreen()),
-    );
+    ).whenComplete(onRecordSaleClosed);
   }
 
   @override

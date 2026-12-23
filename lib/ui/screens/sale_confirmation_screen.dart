@@ -49,9 +49,7 @@ class SaleConfirmationScreen extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(
-                          child: Text(
-                            '${item.product.name} × ${item.quantity}',
-                          ),
+                          child: Text('${item.productName} × ${item.quantity}'),
                         ),
                         Text(formatMoney(item.subtotal)),
                       ],

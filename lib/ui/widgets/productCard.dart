@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sannithi_app/model/product.dart';
 import 'package:sannithi_app/ui/screens/editProduct_screen.dart';
+import 'package:sannithi_app/ui/widgets/deleteCard.dart';
 
 class Productcard extends StatelessWidget {
   final Product product;
@@ -22,6 +23,17 @@ class Productcard extends StatelessWidget {
       ),
     );
   }
+
+void onDeletePressed(BuildContext context) async {
+  final confirm = await showDialog<bool>(
+    context: context,
+    builder: (context) => Deletecard(),
+  );
+
+  if (confirm == true) {
+    onDelete?.call();
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +84,7 @@ class Productcard extends StatelessWidget {
                 ),
                 SizedBox(width: 5),
                 IconButton(
-                  onPressed: onDelete,
+                  onPressed: () => onDeletePressed(context),
                   icon: Icon(Icons.delete),
                 ),
               ],

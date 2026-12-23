@@ -38,7 +38,10 @@ class AppButtonNavigation extends StatelessWidget {
           label: 'Record Sale',
         ),
         BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
-        BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Settings'),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.warning_amber),
+          label: 'Low Stock',
+        ),
       ],
     );
   }

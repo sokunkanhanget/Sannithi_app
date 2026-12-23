@@ -3,7 +3,6 @@ import 'package:sannithi_app/model/product.dart';
 import 'package:sannithi_app/ui/screens/editProduct_screen.dart';
 
 class Productcard extends StatelessWidget {
-
   final Product product;
   final VoidCallback onTap;
   final VoidCallback? onDelete;
@@ -15,10 +14,12 @@ class Productcard extends StatelessWidget {
     this.onDelete,
   });
 
-  void onEditPressed(BuildContext context ) {
+  void onEditPressed(BuildContext context) {
     Navigator.push(
-      context, 
-      MaterialPageRoute(builder: (context) => EditproductScreen(product: product,))
+      context,
+      MaterialPageRoute(
+        builder: (context) => EditproductScreen(product: product),
+      ),
     );
   }
 
@@ -34,7 +35,8 @@ class Productcard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(product.name,
+                  Text(
+                    product.name,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w600,
@@ -42,8 +44,8 @@ class Productcard extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 8),
-
-                  Text("\$${product.price.toStringAsFixed(2)}",
+                  Text(
+                    "\$${product.price.toStringAsFixed(2)}",
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w300,
@@ -51,8 +53,8 @@ class Productcard extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 8),
-
-                  Text("In Stock: ${product.stockQuantity}",
+                  Text(
+                    "In Stock: ${product.stockQuantity}",
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w300,
@@ -62,7 +64,6 @@ class Productcard extends StatelessWidget {
                 ],
               ),
             ),
-
             Row(
               children: [
                 IconButton(
@@ -70,7 +71,6 @@ class Productcard extends StatelessWidget {
                   icon: Icon(Icons.edit),
                 ),
                 SizedBox(width: 5),
-
                 IconButton(
                   onPressed: onDelete,
                   icon: Icon(Icons.delete),

@@ -37,4 +37,20 @@ void main() {
     expect(find.text('Rice'), findsOneWidget);
     expect(find.text('2 × \$2.50'), findsOneWidget);
   });
+
+  testWidgets('shows the empty state when there are no sales', (tester) async {
+    final previousSales = List<Sale>.from(saleService.salesHistory);
+    addTearDown(() {
+      saleService.salesHistory.clear();
+      saleService.salesHistory.addAll(previousSales);
+    });
+
+    saleService.salesHistory.clear();
+
+    await tester.pumpWidget(const MaterialApp(home: SalesHistoryScreen()));
+
+    expect(find.text('No sales recorded yet'), findsOneWidget);
+    expect(find.text('Record Sale'), findsOneWidget);
+    expect(find.byType(ExpansionTile), findsNothing);
+  });
 }

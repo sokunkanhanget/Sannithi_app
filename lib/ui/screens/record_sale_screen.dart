@@ -93,6 +93,8 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leadingWidth: 56,
         leading: const AppBackButton(),
         title: const Text('Record Sale'),
       ),
@@ -133,7 +135,15 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                               Productcardsummary(product: product),
                               const SizedBox(height: 8),
                               Text('In Stock: ${product.stockQuantity}'),
-                              if (quantity == product.stockQuantity)
+                              if (product.isOutOfStock)
+                                const Text(
+                                  'Out of stock',
+                                  style: TextStyle(
+                                    color: Colors.red,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                )
+                              else if (quantity == product.stockQuantity)
                                 Text('Only ${product.stockQuantity} left'),
                               const SizedBox(height: 8),
                               Row(
@@ -152,7 +162,9 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                                   ),
                                   const Spacer(),
                                   ElevatedButton(
-                                    onPressed: () => _addToCart(product),
+                                    onPressed: product.isOutOfStock
+                                        ? null
+                                        : () => _addToCart(product),
                                     child: const Text('Add'),
                                   ),
                                 ],

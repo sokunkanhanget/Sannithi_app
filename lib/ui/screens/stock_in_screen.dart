@@ -8,8 +8,9 @@ import 'package:sannithi_app/ui/widgets/quantity_selector.dart';
 
 class StockInScreen extends StatefulWidget {
   final Product product;
+  final VoidCallback? onChanged;
 
-  const StockInScreen({super.key, required this.product});
+  const StockInScreen({super.key, required this.product, this.onChanged});
 
   @override
   State<StockInScreen> createState() => _StockInScreenState();
@@ -21,18 +22,18 @@ class _StockInScreenState extends State<StockInScreen> {
   void confirmStockIn() {
     try {
       productService.addStock(widget.product.id, quantity);
+      widget.onChanged?.call();
 
       setState(() {
         quantity = 0;
       });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Stock added successfully')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Stock added successfully')));
     } on InventoryException catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -43,6 +44,8 @@ class _StockInScreenState extends State<StockInScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leadingWidth: 56,
         leading: const AppBackButton(),
         title: const Text(
           'Stock In',
@@ -82,7 +85,7 @@ class _StockInScreenState extends State<StockInScreen> {
             child: QuantitySelector(
               quantity: quantity,
               minQuantity: 0,
-              maxQuantity: 0x7fffffff - currentStock,
+              maxQuantity: 9999,
               onChanged: (value) {
                 setState(() {
                   quantity = value;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sannithi_app/model/sale.dart';
 import 'package:sannithi_app/ui/screens/sale_history_screen.dart';
 import 'package:sannithi_app/ui/formatter.dart';
+import 'package:sannithi_app/ui/widgets/app_back_button.dart';
 
 class SaleConfirmationScreen extends StatelessWidget {
   final Sale sale;
@@ -13,8 +14,9 @@ class SaleConfirmationScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
+        leadingWidth: 56,
+        leading: const AppBackButton(),
         title: const Text('Sale Saved'),
-        centerTitle: true,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -96,7 +98,8 @@ class SaleConfirmationScreen extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute<void>(
-                      builder: (_) => const SalesHistoryScreen(),
+                      builder: (_) =>
+                          const SalesHistoryScreen(showBackButton: true),
                     ),
                   );
                 },

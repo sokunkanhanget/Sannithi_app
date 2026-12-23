@@ -133,4 +133,17 @@ void main() {
     expect(stockOf('P002'), 3);
     expect(service.salesHistory, isEmpty);
   });
+
+  test('stock out after adding to the cart makes checkout fail', () {
+    service.addToCart('P001', 5);
+    productService.reduceStock('P001', 8);
+
+    expect(() {
+      service.checkout();
+    }, throwsA(isA<InventoryException>()));
+
+    expect(stockOf('P001'), 2);
+    expect(service.salesHistory, isEmpty);
+    expect(service.cart.length, 1);
+  });
 }

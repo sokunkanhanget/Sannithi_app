@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'package:flutter/material.dart';
 
 class Deletecard extends StatelessWidget {
@@ -20,6 +18,9 @@ class Deletecard extends StatelessWidget {
         ),
         SizedBox(width: 10,),
         TextButton(
+          style: TextButton.styleFrom(
+            foregroundColor: Colors.red,
+          ),
           onPressed: () => {
             Navigator.pop(context,true)
           }, 

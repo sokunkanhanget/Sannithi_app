@@ -16,17 +16,23 @@ class AppBackButton extends StatelessWidget{
     return OutlinedButton(
       onPressed: onPressed ?? () => Navigator.pop(context),
       style: OutlinedButton.styleFrom(
-        padding: EdgeInsets.all(10),
+        fixedSize: Size(55, 20),
+        padding: EdgeInsets.zero,
         foregroundColor: Colors.black,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(5),
         ),
-        minimumSize: Size(75, 40),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
         side: const BorderSide(
           color: Colors.black,
         ),
       ),
-      child: Text(label),
+      child: Text(label,
+        style: TextStyle(
+          fontSize: 16,
+        ),
+      ),
     );
     
   }

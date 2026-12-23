@@ -13,8 +13,6 @@ class SaleConfirmationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        automaticallyImplyLeading: false,
-        leadingWidth: 56,
         leading: const AppBackButton(),
         title: const Text('Sale Saved'),
       ),

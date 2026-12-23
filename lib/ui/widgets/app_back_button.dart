@@ -8,19 +8,10 @@ class AppBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void handlePressed() {
-      if (onPressed != null) {
-        onPressed!();
-      } else if (Navigator.canPop(context)) {
-        Navigator.pop(context);
-      }
-    }
-
     return IconButton(
+      onPressed: onPressed ?? () => Navigator.pop(context),
       tooltip: label,
-      onPressed: handlePressed,
       icon: const Icon(Icons.arrow_back),
-      color: Colors.white,
     );
   }
 }

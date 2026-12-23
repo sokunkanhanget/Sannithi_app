@@ -67,7 +67,7 @@ class _ApptextfieldState extends State<Apptextfield> {
     final stock = int.tryParse(stockController.text);
     final category = selectedCategory;
 
-    if (price == null || stock == null || category == null) {
+    if (name.isEmpty || price == null || stock == null || category == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please fill in all fields correctly')),
       );

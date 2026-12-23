@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:sannithi_app/app_service.dart';
 import 'package:sannithi_app/ui/formatter.dart';
-import 'package:sannithi_app/ui/screens/record_sale_screen.dart';
 import 'package:sannithi_app/ui/widgets/app_back_button.dart';
 
 class SalesHistoryScreen extends StatelessWidget {
   const SalesHistoryScreen({
     super.key,
     this.showBackButton = false,
-    this.onRecordSaleClosed,
   });
 
   final bool showBackButton;
-  final VoidCallback? onRecordSaleClosed;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +18,6 @@ class SalesHistoryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        leadingWidth: 56,
         leading: showBackButton ? const AppBackButton() : null,
         title: const Text('History'),
       ),

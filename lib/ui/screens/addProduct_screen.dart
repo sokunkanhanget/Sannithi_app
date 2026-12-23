@@ -5,43 +5,32 @@ import 'package:sannithi_app/ui/widgets/appTextField.dart';
 import 'package:sannithi_app/ui/widgets/app_back_button.dart';
 import 'package:uuid/uuid.dart';
 
-
 class AddproductScreen extends StatelessWidget {
   const AddproductScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-
     final uuid = Uuid();
 
     final product = Product(
-        id: uuid.v4(),
-        name: '',
-        category: Category('Others'),
-        price: 0,
-        stockQuantity: 0,
+      id: uuid.v4(),
+      name: '',
+      category: Category('Others'),
+      price: 0,
+      stockQuantity: 0,
     );
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Add Product,',
-          style: TextStyle(
-            fontSize: 28,
-            color: Colors.white,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        leading: AppBackButton(),
+        automaticallyImplyLeading: false,
+        leadingWidth: 56,
+        title: const Text('Add Product'),
+        leading: const AppBackButton(),
       ),
       body: Center(
         child: Column(
           children: [
-            Apptextfield(
-              product: product,
-              category: Category('others'),
-            ),
-           
+            Apptextfield(product: product, category: Category('others')),
           ],
         ),
       ),

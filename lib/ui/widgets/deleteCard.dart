@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class Deletecard extends StatelessWidget {
-
   const Deletecard({super.key});
 
   @override
@@ -12,8 +11,8 @@ class Deletecard extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => {
-            Navigator.pop(context,false)
-          }, 
+            Navigator.pop(context, false)
+          },
           child: Text('Cancel')
         ),
         SizedBox(width: 10,),
@@ -22,12 +21,11 @@ class Deletecard extends StatelessWidget {
             foregroundColor: Colors.red,
           ),
           onPressed: () => {
-            Navigator.pop(context,true)
-          }, 
+            Navigator.pop(context, true)
+          },
           child: Text('Delete')
-        ),            
+        ),
       ],
     );
   }
-
 }

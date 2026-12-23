@@ -8,8 +8,9 @@ import 'package:sannithi_app/ui/widgets/quantity_selector.dart';
 
 class StockOutScreen extends StatefulWidget {
   final Product product;
+  final VoidCallback? onChanged;
 
-  const StockOutScreen({super.key, required this.product});
+  const StockOutScreen({super.key, required this.product, this.onChanged});
 
   @override
   State<StockOutScreen> createState() => _StockOutScreenState();
@@ -21,6 +22,7 @@ class _StockOutScreenState extends State<StockOutScreen> {
   void confirmStockOut() {
     try {
       productService.reduceStock(widget.product.id, quantity);
+      widget.onChanged?.call();
 
       setState(() {
         quantity = 0;
@@ -30,9 +32,8 @@ class _StockOutScreenState extends State<StockOutScreen> {
         const SnackBar(content: Text('Stock reduced successfully')),
       );
     } on InventoryException catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
@@ -43,6 +44,8 @@ class _StockOutScreenState extends State<StockOutScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leadingWidth: 56,
         leading: const AppBackButton(),
         title: const Text(
           'Stock Out',

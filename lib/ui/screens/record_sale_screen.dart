@@ -19,7 +19,6 @@ class RecordSaleScreen extends StatefulWidget {
 
 class _RecordSaleScreenState extends State<RecordSaleScreen> {
   final Map<String, int> _quantities = {};
-  String _query = '';
 
   @override
   void dispose() {
@@ -86,41 +85,24 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
   @override
   Widget build(BuildContext context) {
     final products = productService.products;
-    final query = _query.toLowerCase();
-    final filteredProducts = products
-        .where((product) => product.name.toLowerCase().contains(query))
-        .toList();
 
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leadingWidth: 56,
         leading: const AppBackButton(),
         title: const Text('Record Sale'),
       ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: TextField(
-              decoration: const InputDecoration(
-                hintText: 'Search products...',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.search),
-              ),
-              onChanged: (value) {
-                setState(() {
-                  _query = value;
-                });
-              },
-            ),
-          ),
           Expanded(
-            child: filteredProducts.isEmpty
-                ? const Center(child: Text('No products found'))
+            child: products.isEmpty
+                ? const Center(child: Text('No products available'))
                 : ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    itemCount: filteredProducts.length,
+                    itemCount: products.length,
                     itemBuilder: (context, index) {
-                      final product = filteredProducts[index];
+                      final product = products[index];
                       final quantity = _quantityFor(product);
 
                       return Card(
@@ -133,7 +115,15 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                               Productcardsummary(product: product),
                               const SizedBox(height: 8),
                               Text('In Stock: ${product.stockQuantity}'),
-                              if (quantity == product.stockQuantity)
+                              if (product.isOutOfStock)
+                                const Text(
+                                  'Out of stock',
+                                  style: TextStyle(
+                                    color: Colors.red,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                )
+                              else if (quantity == product.stockQuantity)
                                 Text('Only ${product.stockQuantity} left'),
                               const SizedBox(height: 8),
                               Row(
@@ -152,7 +142,9 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                                   ),
                                   const Spacer(),
                                   ElevatedButton(
-                                    onPressed: () => _addToCart(product),
+                                    onPressed: product.isOutOfStock
+                                        ? null
+                                        : () => _addToCart(product),
                                     child: const Text('Add'),
                                   ),
                                 ],

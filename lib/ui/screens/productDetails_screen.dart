@@ -4,38 +4,50 @@ import 'package:sannithi_app/ui/screens/stock_in_screen.dart';
 import 'package:sannithi_app/ui/screens/stock_out_screen.dart';
 import 'package:sannithi_app/ui/widgets/app_back_button.dart';
 
-class ProductdetailsScreen extends StatelessWidget {
+class ProductdetailsScreen extends StatefulWidget {
   const ProductdetailsScreen({super.key, required this.product});
 
   final Product product;
 
-  void stockInPressed(BuildContext context) {
+  @override
+  State<ProductdetailsScreen> createState() => _ProductdetailsScreenState();
+}
+
+class _ProductdetailsScreenState extends State<ProductdetailsScreen> {
+  void refresh() {
+    setState(() {});
+  }
+
+  void stockInPressed() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => StockInScreen(product: product)),
+      MaterialPageRoute(
+        builder: (_) =>
+            StockInScreen(product: widget.product, onChanged: refresh),
+      ),
     );
   }
 
-  void stockOutPressed(BuildContext context) {
+  void stockOutPressed() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => StockOutScreen(product: product)),
+      MaterialPageRoute(
+        builder: (_) =>
+            StockOutScreen(product: widget.product, onChanged: refresh),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final product = widget.product;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Product Details,',
-          style: TextStyle(
-            fontSize: 28,
-            color: Colors.white,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        leading: AppBackButton(),
+        automaticallyImplyLeading: false,
+        leadingWidth: 56,
+        title: const Text('Product Details'),
+        leading: const AppBackButton(),
       ),
       body: Center(
         child: Column(
@@ -58,12 +70,12 @@ class ProductdetailsScreen extends StatelessWidget {
             Row(
               children: [
                 ElevatedButton(
-                  onPressed: () => stockInPressed(context),
+                  onPressed: stockInPressed,
                   child: const Text('+ Stock In'),
                 ),
                 const SizedBox(width: 10),
                 ElevatedButton(
-                  onPressed: () => stockOutPressed(context),
+                  onPressed: stockOutPressed,
                   child: const Text(
                     '- Stock Out',
                     style: TextStyle(fontSize: 26),

@@ -49,7 +49,12 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(leading: const AppBackButton(), title: const Text('Cart')),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leadingWidth: 56,
+        leading: const AppBackButton(),
+        title: const Text('Cart'),
+      ),
       body: widget.cart.isEmpty
           ? const Center(child: Text('Your cart is empty'))
           : ListView(

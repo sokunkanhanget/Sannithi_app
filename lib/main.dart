@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sannithi_app/app_service.dart';
 import 'package:sannithi_app/database/product_database.dart';
+import 'package:sannithi_app/database/sale_database.dart';
+import 'package:sannithi_app/database/stock_threshold_database.dart';
 import 'package:sannithi_app/objectbox.g.dart';
 import 'package:sannithi_app/ui/screens/welcome_screen.dart';
 import 'package:sannithi_app/ui/app_theme.dart';
@@ -12,7 +14,12 @@ void main() async {
   try {
     final documentsDirectory = await getApplicationDocumentsDirectory();
     final store = await openStore(directory: documentsDirectory.path);
-    configureAppServices(ProductDatabase(store));
+    configureAppServices(
+      ProductDatabase(store),
+      SaleDatabase(store),
+      StockThresholdDatabase(store),
+    );
+
     runApp(const SannithiApp());
   } catch (error, stackTrace) {
     FlutterError.reportError(
@@ -20,7 +27,7 @@ void main() async {
         exception: error,
         stack: stackTrace,
         library: 'ObjectBox initialization',
-        context: ErrorDescription('while opening the local product database'),
+        context: ErrorDescription('while opening the local app database'),
       ),
     );
     runApp(DatabaseStartupErrorApp(error: error));
@@ -52,7 +59,7 @@ class DatabaseStartupErrorApp extends StatelessWidget {
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Text('Unable to open the local inventory database.\n$error'),
+            child: Text('Unable to open the local app database.\n$error'),
           ),
         ),
       ),

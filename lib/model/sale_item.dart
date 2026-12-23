@@ -12,6 +12,18 @@ class SaleItem {
       productName = product.name,
       unitPriceCents = (product.price * 100).round();
 
+  SaleItem.fromSnapshot({
+    required this.productId,
+    required this.productName,
+    required this.unitPriceCents,
+    required this.quantity,
+  }) : product = Product(
+         id: productId,
+         name: productName,
+         price: unitPriceCents / 100,
+         stockQuantity: 0,
+       );
+
   double get unitPrice => unitPriceCents / 100;
 
   int get subtotalCents => unitPriceCents * quantity;

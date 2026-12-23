@@ -10,9 +10,7 @@ import 'package:sannithi_app/ui/screens/low_stock_alert_screen.dart';
 import 'package:sannithi_app/ui/widgets/appButtonNavigation.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.products});
-
-  final List<Product> products;
+  const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -27,36 +25,35 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void _refreshDashboard() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
   void openLowStock() {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => LowStockAlertScreen(
           showBackButton: true,
-          onChanged: () => setState(() {}),
+          onChanged: _refreshDashboard,
         ),
       ),
     );
   }
 
   void _openProductDetails(Product product) async {
-  await Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (_) => ProductdetailsScreen(product: product),
-    ),
-  );
-  if (mounted) {
-    setState(() {});
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ProductdetailsScreen(product: product)),
+    );
+    _refreshDashboard();
   }
-}
-
 
   @override
   Widget build(BuildContext context) {
-    final products = productService.isDatabaseBacked
-        ? productService.products
-        : widget.products;
+    final products = productService.products;
     final pages = <Widget>[
       _HomeDashboard(
         products: products,
@@ -64,10 +61,10 @@ class _HomeScreenState extends State<HomeScreen> {
         onViewLowStock: openLowStock,
         onViewHistory: () => _selectTab(3),
       ),
-      ProductsScreen(product: products),
-      RecordSaleScreen(),
+      ProductsScreen(onChanged: _refreshDashboard),
+      RecordSaleScreen(onSaleRecorded: _refreshDashboard),
       SalesHistoryScreen(onRecordSale: () => _selectTab(2)),
-      LowStockAlertScreen(onChanged: () => setState(() {})),
+      LowStockAlertScreen(onChanged: _refreshDashboard),
     ];
 
     return Scaffold(
@@ -225,4 +222,3 @@ class _HomeDashboard extends StatelessWidget {
     );
   }
 }
-

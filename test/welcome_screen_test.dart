@@ -19,7 +19,7 @@ void main() {
   testWidgets('Record Sale tab keeps the main navigation visible', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: HomeScreen(products: [])));
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
 
     await tester.tap(find.text('Record Sale'));
     await tester.pumpAndSettle();

@@ -10,7 +10,9 @@ import 'package:sannithi_app/ui/widgets/productCardSummary.dart';
 import 'package:sannithi_app/ui/widgets/quantity_selector.dart';
 
 class RecordSaleScreen extends StatefulWidget {
-  const RecordSaleScreen({super.key});
+  const RecordSaleScreen({super.key, this.onSaleRecorded});
+
+  final VoidCallback? onSaleRecorded;
 
   @override
   State<RecordSaleScreen> createState() => _RecordSaleScreenState();
@@ -74,6 +76,7 @@ class _RecordSaleScreenState extends State<RecordSaleScreen> {
                 final sale = saleService.checkout();
                 _quantities.clear();
                 setState(() {});
+                widget.onSaleRecorded?.call();
                 return sale;
               },
             ),

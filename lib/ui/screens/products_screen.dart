@@ -7,9 +7,9 @@ import 'package:sannithi_app/ui/screens/productDetails_screen.dart';
 import 'package:sannithi_app/ui/widgets/productCard.dart';
 
 class ProductsScreen extends StatefulWidget {
-  const ProductsScreen({super.key, required this.product});
+  const ProductsScreen({super.key, this.onChanged});
 
-  final List<Product> product;
+  final VoidCallback? onChanged;
 
   @override
   State<ProductsScreen> createState() => _ProductsScreenState();
@@ -23,6 +23,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
     ).then((addedProduct) {
       if (addedProduct != null && mounted) {
         setState(() {});
+        widget.onChanged?.call();
       }
     });
   }
@@ -34,6 +35,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
     ).then((_) {
       if (mounted) {
         setState(() {});
+        widget.onChanged?.call();
       }
     });
   }
@@ -42,6 +44,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
     try {
       productService.deleteProduct(product.id);
       setState(() {});
+      widget.onChanged?.call();
     } on InventoryException catch (error) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(error.message)));
@@ -50,9 +53,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final products = productService.isDatabaseBacked
-        ? productService.products
-        : widget.product;
+    final products = productService.products;
 
     return Scaffold(
       appBar: AppBar(

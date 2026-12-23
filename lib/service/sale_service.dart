@@ -2,16 +2,33 @@ import '../model/product.dart';
 import '../model/sale.dart';
 import '../model/sale_item.dart';
 import '../exception/inventory_exception.dart';
+import '../database/sale_database.dart';
 import 'product_service.dart';
 
 class SaleService {
-  ProductService productService;
+  SaleService(this.productService, {SaleDatabase? database})
+    : _database = database,
+      salesHistory = database?.getAllSales() ?? [] {
+    nextId = _nextSaleId();
+  }
 
-  List<SaleItem> cart = [];
-  List<Sale> salesHistory = [];
+  final ProductService productService;
+  final SaleDatabase? _database;
+  final List<SaleItem> cart = [];
+  final List<Sale> salesHistory;
   int nextId = 1;
 
-  SaleService(this.productService);
+  int _nextSaleId() {
+    var highestId = 0;
+    for (final sale in salesHistory) {
+      if (!sale.id.startsWith('S')) continue;
+      final number = int.tryParse(sale.id.substring(1));
+      if (number != null && number > highestId) {
+        highestId = number;
+      }
+    }
+    return highestId + 1;
+  }
 
   SaleItem? findInCart(String productId) {
     for (int i = 0; i < cart.length; i++) {
@@ -92,12 +109,24 @@ class SaleService {
       }
     }
 
-    // Then reduce the stock
-    for (int i = 0; i < cart.length; i++) {
-      productService.reduceStock(cart[i].product.id, cart[i].quantity);
+    final sale = Sale('S$nextId', DateTime.now(), List.from(cart));
+    final saleDatabase = _database;
+
+    void updateStockAndSaveSale() {
+      for (final item in cart) {
+        productService.reduceStock(item.product.id, item.quantity);
+      }
+      if (saleDatabase != null) {
+        saleDatabase.saveSale(sale);
+      }
     }
 
-    Sale sale = Sale('S$nextId', DateTime.now(), List.from(cart));
+    if (saleDatabase != null) {
+      saleDatabase.runInTransaction(updateStockAndSaveSale);
+    } else {
+      updateStockAndSaveSale();
+    }
+
     nextId = nextId + 1;
     salesHistory.add(sale);
     cart.clear();

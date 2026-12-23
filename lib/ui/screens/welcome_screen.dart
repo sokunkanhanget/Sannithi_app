@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sannithi_app/app_service.dart';
 import 'package:sannithi_app/ui/screens/home_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -11,9 +10,7 @@ class WelcomeScreen extends StatelessWidget {
   void getStartedPressed(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => HomeScreen(products: productService.products),
-      ),
+      MaterialPageRoute(builder: (context) => const HomeScreen()),
     );
   }
 

@@ -32,6 +32,9 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+/download/
+/lib/objectbox.dll
+/lib/objectbox.lib
 
 # Symbolication related
 app.*.symbols

@@ -47,10 +47,8 @@ class _LowStockAlertScreenState extends State<LowStockAlertScreen> {
       return;
     }
 
-    setState(() {
-      lowStockThreshold = value;
-      thresholdError = null;
-    });
+    updateLowStockThreshold(value);
+    setState(() => thresholdError = null);
     widget.onChanged?.call();
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text('Threshold saved: $value units')));

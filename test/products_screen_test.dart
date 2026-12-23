@@ -4,9 +4,7 @@ import 'package:sannithi_app/ui/screens/products_screen.dart';
 
 void main() {
   testWidgets('shows an empty state and an add-product action', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: ProductsScreen(product: [])),
-    );
+    await tester.pumpWidget(const MaterialApp(home: ProductsScreen()));
 
     expect(find.text('No products yet'), findsOneWidget);
     expect(

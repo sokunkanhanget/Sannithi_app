@@ -41,9 +41,57 @@
         }
       ],
       "relations": []
+    },
+    {
+      "id": "2:4705918907812880443",
+      "lastPropertyId": "5:750204106108240349",
+      "name": "SaleRecord",
+      "properties": [
+        {
+          "id": "1:8208114028495286600",
+          "name": "objectBoxId",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:4821785698160434392",
+          "name": "id",
+          "type": 9
+        },
+        {
+          "id": "4:6271899291123044326",
+          "name": "itemsJson",
+          "type": 9
+        },
+        {
+          "id": "5:750204106108240349",
+          "name": "date",
+          "type": 10
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "3:6441751756542508688",
+      "lastPropertyId": "2:1913383130536747476",
+      "name": "StockThresholdRecord",
+      "properties": [
+        {
+          "id": "1:8991620190415621406",
+          "name": "id",
+          "type": 6,
+          "flags": 129
+        },
+        {
+          "id": "2:1913383130536747476",
+          "name": "threshold",
+          "type": 6
+        }
+      ],
+      "relations": []
     }
   ],
-  "lastEntityId": "1:7884352573280972721",
+  "lastEntityId": "3:6441751756542508688",
   "lastIndexId": "0:0",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
@@ -51,7 +99,9 @@
   "modelVersionParserMinimum": 5,
   "retiredEntityUids": [],
   "retiredIndexUids": [],
-  "retiredPropertyUids": [],
+  "retiredPropertyUids": [
+    5673060524164155523
+  ],
   "retiredRelationUids": [],
   "version": 1
 }
